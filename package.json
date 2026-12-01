@@ -1,0 +1,30 @@
+{
+  "name": "vault",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "infra:up": "docker compose up -d postgres redis",
+    "infra:down": "docker compose down",
+    "build:shared": "npm run build -w @vault/shared",
+    "db:migrate": "npm run db:migrate -w @vault/api",
+    "db:seed": "npm run db:seed -w @vault/api",
+    "dev:api": "npm run dev -w @vault/api",
+    "dev:web": "npm run dev -w @vault/web",
+    "dev": "npm run build:shared && concurrently -n api,web -c cyan,magenta \"npm run dev:api\" \"npm run dev:web\"",
+    "setup": "npm run infra:up && npm run build:shared && npm run db:migrate && npm run db:seed",
+    "test": "npm run build:shared && npm run test -w @vault/shared && npm run test -w @vault/api",
+    "typecheck": "npm run build:shared && npm run typecheck -w @vault/api && npm run typecheck -w @vault/web",
+    "lint": "npm run lint -w @vault/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

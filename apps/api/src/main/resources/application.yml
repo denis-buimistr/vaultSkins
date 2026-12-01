@@ -1,0 +1,113 @@
+spring:
+  application:
+    name: vault-api
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5544/vault}
+    username: ${DATABASE_USER:vault}
+    password: ${DATABASE_PASSWORD:vault}
+    hikari:
+      maximum-pool-size: 20
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        order_inserts: true
+        jdbc.batch_size: 50
+  flyway:
+    enabled: true
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6380}
+  session:
+    timeout: 14d
+    data:
+      redis:
+        namespace: vault:session
+        repository-type: indexed
+  jackson:
+    default-property-inclusion: always
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        name: VAULT_SESSION
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+  metrics:
+    tags:
+      application: vault-api
+
+logging:
+  level:
+    root: INFO
+    gg.vault: INFO
+  structured:
+    format:
+      console: ${LOG_FORMAT:}
+
+vault:
+  web-url: ${WEB_URL:http://localhost:3000}
+  cors-origins: ${CORS_ORIGINS:http://localhost:3000}
+  admin-steam-ids: ${ADMIN_STEAM_IDS:}
+  allow-dev-login: ${ALLOW_DEV_LOGIN:false}
+  steam:
+    api-key: ${STEAM_API_KEY:}
+  seed-encryption-key: ${SEED_ENCRYPTION_KEY:0000000000000000000000000000000000000000000000000000000000000000}
+  catalog:
+    snapshot-path: ${CATALOG_SNAPSHOT:../../data/catalog.json}
+    official-case-rtp: 0.92
+    custom-case-rtp: 0.90
+  pricing:
+    sync-enabled: ${PRICE_SYNC_ENABLED:false}
+    sync-cron: "0 15 * * * *"
+  payments:
+    provider: ${PAYMENTS_PROVIDER:sandbox}
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET:dev-webhook-secret-change-me}
+    min-deposit-cents: 100
+    max-deposit-cents: 1000000
+  game:
+    upgrade-house-edge: 0.10
+    max-open-count: 5
+  withdrawals:
+    provider: ${MARKETPLACE_PROVIDER:sandbox}
+    manual-review-cents: 20000
+    min-deposits-cents: ${WITHDRAW_MIN_DEPOSITS_CENTS:0}
+    trade-protection-seconds: ${TRADE_PROTECTION_SECONDS:604800}
+    sandbox-step-seconds: 5
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+logging:
+  level:
+    gg.vault: DEBUG
+vault:
+  allow-dev-login: true
+  withdrawals:
+    trade-protection-seconds: 120
