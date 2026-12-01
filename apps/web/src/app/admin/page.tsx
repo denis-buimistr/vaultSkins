@@ -82,7 +82,7 @@ export default function AdminDashboard() {
           </div>
           <div className="flex h-48 items-end gap-1.5">
             {data.dailyGgr.map((d) => (
-              <div key={d.day} className="group relative flex flex-1 items-end gap-0.5" title={`${d.day}: GGR ${money(d.ggr, locale)}, deposits ${money(d.deposits, locale)}`}>
+              <div key={d.day} className="group relative flex h-full flex-1 items-end gap-0.5" title={`${d.day}: GGR ${money(d.ggr, locale)}, deposits ${money(d.deposits, locale)}`}>
                 <div className="w-1/2 rounded-t bg-ink-500" style={{ height: `${(d.deposits / max) * 100}%`, minHeight: 2 }} />
                 <div className={clsx('w-1/2 rounded-t', d.ggr >= 0 ? 'bg-lime' : 'bg-danger')} style={{ height: `${(Math.abs(d.ggr) / max) * 100}%`, minHeight: 2 }} />
               </div>
