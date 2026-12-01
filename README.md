@@ -50,6 +50,17 @@ npm run dev                 # API :8080 (dev profile) + web :3000
 Open http://localhost:3000. In the `dev` profile the header shows **Dev login / Dev admin** buttons, so you can try everything without Steam.
 Promo code `WELCOME10` gives +10% on a deposit. A trade URL with token `FAILTEST` simulates a failed withdrawal.
 
+### Share the live dev stack (Cloudflare Tunnel)
+
+```bash
+./scripts/share.sh          # public https://*.trycloudflare.com link to your running local stack
+```
+
+It starts a tiny same-origin proxy (`scripts/dev-proxy.mjs`: `/ws` → API, everything else → Next.js), opens a Cloudflare quick tunnel,
+and restarts the API with `WEB_URL` set to the public URL (Steam sign-in returns there) and **dev login disabled**.
+For a stable hostname on your own Cloudflare account, create a named tunnel in Zero Trust and run
+`TUNNEL_TOKEN=... PUBLIC_URL=https://dev.your-domain ./scripts/share.sh`.
+
 ### Steam sign-in
 
 Works out of the box (OpenID needs no key). Set `STEAM_API_KEY` to fetch profiles via the official Web API instead of the public XML profile.

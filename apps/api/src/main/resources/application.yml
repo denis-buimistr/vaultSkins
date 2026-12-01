@@ -111,6 +111,6 @@ logging:
   level:
     gg.vault: DEBUG
 vault:
-  allow-dev-login: true
+  allow-dev-login: ${ALLOW_DEV_LOGIN:true}
   withdrawals:
     trade-protection-seconds: 120

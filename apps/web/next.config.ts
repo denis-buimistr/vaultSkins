@@ -6,6 +6,8 @@ const API = process.env.API_INTERNAL_URL ?? 'http://localhost:8080';
 const nextConfig: NextConfig = {
   transpilePackages: ['@vault/shared'],
   poweredByHeader: false,
+  // dev server is shared through Cloudflare quick tunnels / named tunnels
+  allowedDevOrigins: ['*.trycloudflare.com', ...(process.env.DEV_ORIGIN ? [process.env.DEV_ORIGIN] : [])],
   turbopack: {
     rules: {
       '*.css': {
