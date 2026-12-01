@@ -246,7 +246,12 @@
     "ITEM_UNAVAILABLE": "Item is no longer available",
     "DEPOSIT_REQUIRED": "A deposit is required before withdrawing",
     "CSRF": "Session expired — please retry",
-    "generic": "Something went wrong"
+    "generic": "Something went wrong",
+    "notFoundTitle": "This vault is empty",
+    "notFoundText": "The page you are looking for does not exist or was moved.",
+    "home": "Back to cases",
+    "errorText": "Something broke on our side. Try again in a moment.",
+    "retry": "Try again"
   },
   "admin": {
     "dashboard": "Dashboard",

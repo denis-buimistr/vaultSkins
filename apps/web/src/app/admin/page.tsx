@@ -124,7 +124,7 @@ export default function AdminDashboard() {
           </div>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {Object.entries(finance.accounts).map(([acc, v]) => (
-              <div key={acc} className="rounded-lg border hairline bg-ink-900 px-3 py-2">
+              <div key={acc} className="rounded-2xl border hairline bg-white/[0.02] px-3 py-2">
                 <div className="font-mono text-[11px] text-ink-400">{acc}</div>
                 <div className={clsx('font-mono text-sm tabular', v >= 0 ? 'text-ink-100' : 'text-ink-300')}>{money(v, locale)}</div>
               </div>

@@ -106,14 +106,14 @@ export function CaseEditor({ existing }: { existing?: { detail: CaseDetail; stat
           <Input value={meta.slug} onChange={(e) => setMeta({ ...meta, slug: e.target.value.toLowerCase() })} />
         </Field>
         <Field label="Category">
-          <select className="h-10 w-full rounded-xl border border-ink-600 bg-ink-900 px-3 text-sm" value={meta.category} onChange={(e) => setMeta({ ...meta, category: e.target.value })}>
+          <select className="h-10 w-full rounded-2xl border border-white/10 bg-ink-900 px-3 text-sm" value={meta.category} onChange={(e) => setMeta({ ...meta, category: e.target.value })}>
             {CATEGORIES.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
         </Field>
         <Field label="Status">
-          <select className="h-10 w-full rounded-xl border border-ink-600 bg-ink-900 px-3 text-sm" value={meta.status} onChange={(e) => setMeta({ ...meta, status: e.target.value as Meta['status'] })}>
+          <select className="h-10 w-full rounded-2xl border border-white/10 bg-ink-900 px-3 text-sm" value={meta.status} onChange={(e) => setMeta({ ...meta, status: e.target.value as Meta['status'] })}>
             {['DRAFT', 'ACTIVE', 'ARCHIVED'].map((s) => (
               <option key={s}>{s}</option>
             ))}
@@ -167,7 +167,7 @@ export function CaseEditor({ existing }: { existing?: { detail: CaseDetail; stat
                 <th />
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink-700">
+            <tbody className="divide-y divide-white/[0.05]">
               {rows.map((r, i) => (
                 <tr key={r.item.id}>
                   <td className="px-2 py-1.5">
@@ -181,7 +181,7 @@ export function CaseEditor({ existing }: { existing?: { detail: CaseDetail; stat
                   <td className="px-2 py-1.5 text-right font-mono tabular">{money(r.item.priceCents, locale)}</td>
                   <td className="px-2 py-1.5 text-right">
                     <input
-                      className="h-8 w-28 rounded-lg border border-ink-600 bg-ink-900 px-2 text-right font-mono text-xs"
+                      className="h-8 w-28 rounded-xl border border-white/10 bg-ink-900 px-2 text-right font-mono text-xs"
                       value={r.weight}
                       inputMode="numeric"
                       onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, weight: Math.max(1, parseInt(e.target.value || '1', 10) || 1) } : x)))}
@@ -212,7 +212,7 @@ export function CaseEditor({ existing }: { existing?: { detail: CaseDetail; stat
                   <button
                     key={it.id}
                     onClick={() => setRows([...rows, { item: it, weight: 1000 }])}
-                    className="flex items-center gap-2 rounded-lg border hairline bg-ink-900 px-2 py-1.5 text-left text-xs hover:border-lime/50"
+                    className="flex items-center gap-2 rounded-2xl border hairline bg-white/[0.02] px-2 py-1.5 text-left text-xs hover:border-lime/50"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={it.imageUrl} alt="" className="h-6 w-9 object-contain" />

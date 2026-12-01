@@ -4,7 +4,7 @@ export function AdminTable({ head, children }: { head: ReactNode[]; children: Re
   return (
     <div className="panel overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead className="border-b hairline text-[11px] tracking-wider text-ink-400 uppercase">
+        <thead className="border-b hairline bg-white/[0.02] text-[10px] tracking-[0.15em] text-ink-400 uppercase">
           <tr>
             {head.map((h, i) => (
               <th key={i} className="px-4 py-3 font-medium whitespace-nowrap">
@@ -13,7 +13,7 @@ export function AdminTable({ head, children }: { head: ReactNode[]; children: Re
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-ink-700">{children}</tbody>
+        <tbody className="divide-y divide-white/[0.05] [&>tr]:transition [&>tr:hover]:bg-white/[0.02]">{children}</tbody>
       </table>
     </div>
   );
@@ -26,7 +26,7 @@ export function Td({ children, className }: { children?: ReactNode; className?: 
 export function PageTitle({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
   return (
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <h1 className="font-display text-xl font-semibold">{children}</h1>
+      <h1 className="font-display text-xl font-semibold sm:text-2xl">{children}</h1>
       {actions}
     </div>
   );

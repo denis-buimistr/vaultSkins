@@ -57,7 +57,7 @@ export default function AdminPromos() {
           <Input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })} />
         </Field>
         <Field label="Kind">
-          <select className="h-10 w-full rounded-xl border border-ink-600 bg-ink-900 px-3 text-sm" value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
+          <select className="h-10 w-full rounded-2xl border border-white/10 bg-ink-900 px-3 text-sm" value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
             <option value="deposit_bonus">Deposit bonus %</option>
             <option value="balance">Free balance</option>
           </select>

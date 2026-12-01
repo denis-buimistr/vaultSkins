@@ -46,7 +46,7 @@ function AdminWithdrawals() {
     <div>
       <PageTitle
         actions={
-          <select className="h-9 rounded-xl border border-ink-600 bg-ink-900 px-3 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}>
+          <select className="h-9 rounded-2xl border border-white/10 bg-ink-900 px-3 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}>
             {STATUSES.map((s) => (
               <option key={s} value={s}>
                 {s ? t(s) : 'All'}

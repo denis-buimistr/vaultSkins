@@ -1,7 +1,7 @@
 'use client';
 
 import { computeRoll, hashServerSeed, rollToTicket } from '@vault/shared';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, XCircle } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import useSWR from 'swr';
@@ -23,7 +23,7 @@ interface VerifyResult {
 }
 
 function Mono({ children }: { children: React.ReactNode }) {
-  return <code className="block break-all rounded-lg border hairline bg-ink-950 px-3 py-2 font-mono text-xs text-ink-200">{children}</code>;
+  return <code className="block break-all rounded-2xl border hairline bg-ink-950/80 px-4 py-3 font-mono text-xs text-ink-200">{children}</code>;
 }
 
 export default function FairnessPage() {
@@ -68,25 +68,34 @@ export default function FairnessPage() {
   const matches = verified && form.serverSeedHash ? verified.local.hash === form.serverSeedHash.toLowerCase() : null;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
-      <div>
-        <h1 className="font-display text-3xl font-bold">{t('title')}</h1>
-        <p className="mt-2 max-w-2xl text-ink-300">{t('intro')}</p>
-      </div>
+    <div className="mx-auto max-w-5xl space-y-6">
+      <section className="relative overflow-hidden rounded-[28px] border hairline bg-gradient-to-br from-ink-850/90 to-ink-950/90 px-6 py-10 sm:px-10">
+        <div className="grid-lines pointer-events-none absolute inset-0" />
+        <div className="pointer-events-none absolute -top-24 -right-16 size-80 rounded-full bg-violet/25 blur-[100px]" />
+        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
+          <div className="grid size-16 shrink-0 place-items-center rounded-3xl border border-lime/30 bg-lime/10 text-lime shadow-[0_0_40px_-10px_var(--color-lime)]">
+            <ShieldCheck className="size-8" />
+          </div>
+          <div>
+            <h1 className="font-display text-3xl font-bold sm:text-4xl">{t('title')}</h1>
+            <p className="mt-2 max-w-2xl text-ink-300">{t('intro')}</p>
+          </div>
+        </div>
+      </section>
 
-      <section className="panel p-6">
+      <section className="panel p-5 sm:p-6">
         <h2 className="mb-4 font-display text-sm font-semibold tracking-wide">{t('how')}</h2>
-        <ol className="space-y-3">
+        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {(['step1', 'step2', 'step3', 'step4', 'step5'] as const).map((s, i) => (
-            <li key={s} className="flex gap-3 text-sm text-ink-200">
-              <span className="grid size-6 shrink-0 place-items-center rounded-full border border-lime/50 font-mono text-[11px] text-lime">{i + 1}</span>
-              <span className={s === 'step3' ? 'font-mono text-xs leading-6' : ''}>{t(s)}</span>
+            <li key={s} className="relative rounded-2xl border hairline bg-white/[0.02] p-4 text-sm text-ink-200">
+              <span className="font-display text-3xl font-bold text-white/10">0{i + 1}</span>
+              <p className={s === 'step3' ? 'mt-2 font-mono text-[11px] leading-5 text-lime/90' : 'mt-2 leading-relaxed'}>{t(s)}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="panel space-y-4 p-6">
+      <section className="panel space-y-4 p-5 sm:p-6">
         <h2 className="font-display text-sm font-semibold tracking-wide">{t('current')}</h2>
         {!me ? (
           <div className="flex items-center gap-3 text-sm text-ink-400">
@@ -131,7 +140,7 @@ export default function FairnessPage() {
         ) : null}
       </section>
 
-      <section className="panel space-y-4 p-6">
+      <section className="panel space-y-4 p-5 sm:p-6">
         <h2 className="font-display text-sm font-semibold tracking-wide">{t('verify')}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label={t('serverSeed')}>

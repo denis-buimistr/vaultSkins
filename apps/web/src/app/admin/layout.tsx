@@ -27,21 +27,21 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   ];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[200px_1fr]">
-      <aside className="flex gap-1 overflow-x-auto lg:flex-col">
+    <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+      <aside className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:self-start lg:rounded-3xl lg:border lg:border-white/[0.07] lg:bg-white/[0.02] lg:p-2">
         {links.map((l) => {
           const active = l.href === '/admin' ? pathname === '/admin' : pathname.startsWith(l.href);
           return (
             <Link
               key={l.href}
               href={l.href}
-              className={clsx('flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm', active ? 'bg-ink-800 text-brass' : 'text-ink-300 hover:bg-ink-850 hover:text-ink-100')}
+              className={clsx('flex shrink-0 items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-sm transition', active ? 'bg-brass/15 text-brass shadow-[inset_0_0_0_1px_rgb(242_181_68/0.25)]' : 'text-ink-300 hover:bg-white/[0.05] hover:text-ink-100')}
             >
               <l.icon className="size-4" /> {l.label}
             </Link>
           );
         })}
-        <div className="mt-2 hidden rounded-lg border border-brass/30 bg-brass/5 px-3 py-2 text-[11px] text-brass lg:block">
+        <div className="mt-2 hidden rounded-2xl border border-brass/30 bg-brass/5 px-3 py-2 text-[11px] text-brass lg:block">
           {me.role.toUpperCase()} · {me.nickname}
         </div>
       </aside>

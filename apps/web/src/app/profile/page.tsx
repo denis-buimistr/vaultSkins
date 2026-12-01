@@ -197,7 +197,7 @@ function HistoryTab() {
   return (
     <div className="space-y-4">
       <Tabs value={kind} onChange={setKind} items={[{ value: 'openings', label: t('openings') }, { value: 'upgrades', label: t('upgrades') }]} />
-      <div className="panel divide-y divide-ink-700 overflow-hidden">
+      <div className="panel divide-y divide-white/[0.05] overflow-hidden">
         {kind === 'openings' &&
           (openings?.items.length ? (
             openings.items.map((o) => (
@@ -228,7 +228,7 @@ function HistoryTab() {
 function Row({ img, color, title, sub, children }: { img: string; color: string; title: string; sub: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3 px-4 py-3">
-      <div className="relative grid size-12 shrink-0 place-items-center rounded-lg bg-ink-800">
+      <div className="relative grid size-12 shrink-0 place-items-center rounded-lg bg-white/[0.04]">
         <div className="absolute inset-x-0 bottom-0 h-0.5" style={{ background: color }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt="" className="h-9 object-contain" />
@@ -256,7 +256,7 @@ function TransactionsTab() {
     <div className="space-y-3">
       <div className="panel overflow-x-auto">
         <table className="w-full text-sm">
-          <tbody className="divide-y divide-ink-700">
+          <tbody className="divide-y divide-white/[0.05]">
             {items.map((l, i) => (
               <tr key={`${l.id}-${i}`}>
                 <td className="px-4 py-3">{t.has(`tx.${l.kind}`) ? t(`tx.${l.kind}`) : l.kind}</td>
@@ -345,7 +345,7 @@ function DepositsTab() {
   if (!data) return <Spinner />;
   if (!data.length) return <Empty>{t('empty')}</Empty>;
   return (
-    <div className="panel divide-y divide-ink-700">
+    <div className="panel divide-y divide-white/[0.05]">
       {data.map((d) => (
         <div key={d.id} className="flex items-center gap-4 px-4 py-3 text-sm">
           <Badge tone={d.status === 'succeeded' ? 'ok' : d.status === 'pending' ? 'brass' : 'danger'}>{d.status}</Badge>

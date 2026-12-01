@@ -79,13 +79,16 @@ export default async function LegalPage({ params }: { params: Promise<{ doc: str
   const locale = (await getLocale()) === 'ru' ? 'ru' : 'en';
   const d = entry[locale];
   return (
-    <article className="mx-auto max-w-2xl space-y-4 py-6">
-      <h1 className="font-display text-2xl font-bold">{d.title}</h1>
-      {d.body.map((p) => (
-        <p key={p} className="leading-relaxed text-ink-300">
-          {p}
-        </p>
-      ))}
+    <article className="panel mx-auto max-w-3xl space-y-5 p-6 sm:p-10">
+      <h1 className="font-display text-2xl font-bold sm:text-3xl">{d.title}</h1>
+      <ol className="space-y-4">
+        {d.body.map((p, i) => (
+          <li key={p} className="flex gap-4 leading-relaxed text-ink-300">
+            <span className="font-mono text-sm text-lime/70">{String(i + 1).padStart(2, '0')}</span>
+            <span>{p}</span>
+          </li>
+        ))}
+      </ol>
     </article>
   );
 }

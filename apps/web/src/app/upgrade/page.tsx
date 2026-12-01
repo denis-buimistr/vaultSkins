@@ -131,7 +131,7 @@ export default function UpgradePage() {
                 fill="none"
                 stroke="var(--color-lime)"
                 strokeWidth="18"
-                strokeLinecap="round"
+                strokeLinecap={chance > 0 ? "round" : "butt"}
                 strokeDasharray={`${arc.len} ${arc.c}`}
                 style={{ transition: 'stroke-dasharray 0.4s ease', filter: 'drop-shadow(0 0 10px rgb(200 255 61 / 0.6))' }}
               />
