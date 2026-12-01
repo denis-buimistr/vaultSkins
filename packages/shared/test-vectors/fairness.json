@@ -1,0 +1,132 @@
+{
+ "generator": "node:crypto (independent implementation)",
+ "weights": [
+  799200,
+  159800,
+  32000,
+  6400,
+  2600
+ ],
+ "vectors": [
+  {
+   "serverSeed": "a3f1c0de",
+   "serverSeedHash": "36d1f3bc106488aa72b227559821696142d5ace3f232745b2a16ee9b1dd2abc8",
+   "clientSeed": "player-1",
+   "nonce": 0,
+   "roll": 0.2485141592299116,
+   "index": 0
+  },
+  {
+   "serverSeed": "a3f1c0de",
+   "serverSeedHash": "36d1f3bc106488aa72b227559821696142d5ace3f232745b2a16ee9b1dd2abc8",
+   "clientSeed": "player-1",
+   "nonce": 1,
+   "roll": 0.6380363335056736,
+   "index": 0
+  },
+  {
+   "serverSeed": "a3f1c0de",
+   "serverSeedHash": "36d1f3bc106488aa72b227559821696142d5ace3f232745b2a16ee9b1dd2abc8",
+   "clientSeed": "player-1",
+   "nonce": 2,
+   "roll": 0.4474644845594078,
+   "index": 0
+  },
+  {
+   "serverSeed": "a3f1c0de",
+   "serverSeedHash": "36d1f3bc106488aa72b227559821696142d5ace3f232745b2a16ee9b1dd2abc8",
+   "clientSeed": "player-1",
+   "nonce": 57,
+   "roll": 0.06613145881311322,
+   "index": 0
+  },
+  {
+   "serverSeed": "a3f1c0de",
+   "serverSeedHash": "36d1f3bc106488aa72b227559821696142d5ace3f232745b2a16ee9b1dd2abc8",
+   "clientSeed": "player-1",
+   "nonce": 1000,
+   "roll": 0.36165391126424984,
+   "index": 0
+  },
+  {
+   "serverSeed": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "serverSeedHash": "a0fab1377f49a759b57f63318262ebe89fabfc990e8e93ceac2984561482b9d4",
+   "clientSeed": "x",
+   "nonce": 0,
+   "roll": 0.7644628932287449,
+   "index": 0
+  },
+  {
+   "serverSeed": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "serverSeedHash": "a0fab1377f49a759b57f63318262ebe89fabfc990e8e93ceac2984561482b9d4",
+   "clientSeed": "x",
+   "nonce": 1,
+   "roll": 0.17033710643748834,
+   "index": 0
+  },
+  {
+   "serverSeed": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "serverSeedHash": "a0fab1377f49a759b57f63318262ebe89fabfc990e8e93ceac2984561482b9d4",
+   "clientSeed": "x",
+   "nonce": 2,
+   "roll": 0.7572157378901041,
+   "index": 0
+  },
+  {
+   "serverSeed": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "serverSeedHash": "a0fab1377f49a759b57f63318262ebe89fabfc990e8e93ceac2984561482b9d4",
+   "clientSeed": "x",
+   "nonce": 57,
+   "roll": 0.2869833547241527,
+   "index": 0
+  },
+  {
+   "serverSeed": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "serverSeedHash": "a0fab1377f49a759b57f63318262ebe89fabfc990e8e93ceac2984561482b9d4",
+   "clientSeed": "x",
+   "nonce": 1000,
+   "roll": 0.5546321854414391,
+   "index": 0
+  },
+  {
+   "serverSeed": "seed-ü-unicode",
+   "serverSeedHash": "84b637fa5730b345b0735d5f5e51d7bd22d325e0af3fa0e94871a3e33be77b79",
+   "clientSeed": "client.seed_01",
+   "nonce": 0,
+   "roll": 0.5650583599333072,
+   "index": 0
+  },
+  {
+   "serverSeed": "seed-ü-unicode",
+   "serverSeedHash": "84b637fa5730b345b0735d5f5e51d7bd22d325e0af3fa0e94871a3e33be77b79",
+   "clientSeed": "client.seed_01",
+   "nonce": 1,
+   "roll": 0.2046941420620736,
+   "index": 0
+  },
+  {
+   "serverSeed": "seed-ü-unicode",
+   "serverSeedHash": "84b637fa5730b345b0735d5f5e51d7bd22d325e0af3fa0e94871a3e33be77b79",
+   "clientSeed": "client.seed_01",
+   "nonce": 2,
+   "roll": 0.21004126182152905,
+   "index": 0
+  },
+  {
+   "serverSeed": "seed-ü-unicode",
+   "serverSeedHash": "84b637fa5730b345b0735d5f5e51d7bd22d325e0af3fa0e94871a3e33be77b79",
+   "clientSeed": "client.seed_01",
+   "nonce": 57,
+   "roll": 0.12545984758888085,
+   "index": 0
+  },
+  {
+   "serverSeed": "seed-ü-unicode",
+   "serverSeedHash": "84b637fa5730b345b0735d5f5e51d7bd22d325e0af3fa0e94871a3e33be77b79",
+   "clientSeed": "client.seed_01",
+   "nonce": 1000,
+   "roll": 0.8036767116005445,
+   "index": 1
+  }
+ ]
+}

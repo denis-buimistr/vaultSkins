@@ -31,6 +31,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class WebConfig implements WebMvcConfigurer {
 
     private final StringRedisTemplate redis;
+    private final VaultProperties props;
 
     /** All REST controllers in gg.vault live under /api. */
     @Override
@@ -45,7 +46,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(new RateLimitInterceptor(redis)).addPathPatterns("/api/**");
+        if (!props.disableRateLimit()) registry.addInterceptor(new RateLimitInterceptor(redis)).addPathPatterns("/api/**");
     }
 
     @Bean

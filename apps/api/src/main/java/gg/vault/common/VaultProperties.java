@@ -12,6 +12,8 @@ public record VaultProperties(
         String corsOrigins,
         String adminSteamIds,
         boolean allowDevLogin,
+        /** Test-only switch; rate limiting is on unless explicitly disabled. */
+        boolean disableRateLimit,
         Steam steam,
         String seedEncryptionKey,
         Catalog catalog,
