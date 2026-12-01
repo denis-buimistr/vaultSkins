@@ -3,9 +3,6 @@
 Full-stack CS2 case-opening platform with **published odds, live RTP and provably fair results**.
 Java / Spring Boot modular monolith + Next.js frontend.
 
-> ⚠️ Real-money operation requires a gambling licence, an approved payment provider and a legal opinion
-> for every target jurisdiction (see [`docs/02-real-money-track.md`](docs/02-real-money-track.md)).
-> Payments and skin withdrawals run against **sandbox providers** until then.
 
 ## Features
 
