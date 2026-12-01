@@ -58,8 +58,10 @@ Promo code `WELCOME10` gives +10% on a deposit. A trade URL with token `FAILTEST
 
 It starts a tiny same-origin proxy (`scripts/dev-proxy.mjs`: `/ws` → API, everything else → Next.js), opens a Cloudflare quick tunnel,
 and restarts the API with `WEB_URL` set to the public URL (Steam sign-in returns there) and **dev login disabled**.
-For a stable hostname on your own Cloudflare account, create a named tunnel in Zero Trust and run
-`TUNNEL_TOKEN=... PUBLIC_URL=https://dev.your-domain ./scripts/share.sh`.
+**Stable URL on workers.dev.** `infra/cloudflare` is a tiny Worker (`vault`) that proxies every request, including
+WebSockets, to the current tunnel. `share.sh` updates its `ORIGIN` secret on every run, so the public URL stays
+`https://vault.denisrune.workers.dev`. One-time setup: `cd infra/cloudflare && npm install && npx wrangler login && npx wrangler deploy`,
+then put the printed URL into `infra/cloudflare/.public-url`. `NO_WORKER=1 ./scripts/share.sh` skips the Worker.
 
 ### Steam sign-in
 

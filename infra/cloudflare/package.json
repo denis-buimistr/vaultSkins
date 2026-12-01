@@ -1,0 +1,11 @@
+{
+  "name": "vault-edge",
+  "private": true,
+  "description": "Cloudflare Worker that fronts the shared dev stack on a stable workers.dev URL",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.170.0"
+  }
+}

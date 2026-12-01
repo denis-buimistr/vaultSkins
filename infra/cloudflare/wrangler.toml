@@ -1,0 +1,8 @@
+name = "vault"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+# ORIGIN (the current tunnel URL) is a secret set by scripts/share.sh:
+#   echo https://xxx.trycloudflare.com | npx wrangler secret put ORIGIN

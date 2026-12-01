@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@vault/shared'],
   poweredByHeader: false,
   // dev server is shared through Cloudflare quick tunnels / named tunnels
-  allowedDevOrigins: ['*.trycloudflare.com', ...(process.env.DEV_ORIGIN ? [process.env.DEV_ORIGIN] : [])],
+  allowedDevOrigins: ['*.trycloudflare.com', '*.workers.dev', ...(process.env.DEV_ORIGIN ? [process.env.DEV_ORIGIN] : [])],
   turbopack: {
     rules: {
       '*.css': {
