@@ -62,6 +62,7 @@ and restarts the API with `WEB_URL` set to the public URL (Steam sign-in returns
 WebSockets, to the current tunnel. `share.sh` updates its `ORIGIN` secret on every run, so the public URL stays
 `https://vault.denisrune.workers.dev`. One-time setup: `cd infra/cloudflare && npm install && npx wrangler login && npx wrangler deploy`,
 then put the printed URL into `infra/cloudflare/.public-url`. `NO_WORKER=1 ./scripts/share.sh` skips the Worker.
+Quick tunnels die when the machine sleeps or the network changes — keep `nohup ./scripts/share-watch.sh > .run/watch.log 2>&1 &` running to restart sharing automatically.
 
 ### Steam sign-in
 

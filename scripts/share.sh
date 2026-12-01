@@ -13,6 +13,13 @@ RUN="$ROOT/.run"
 EDGE="$ROOT/infra/cloudflare"
 mkdir -p "$RUN"
 
+# Make sure the web dev server is running (independent of any editor/preview pane).
+if ! curl -s -o /dev/null -m 3 http://localhost:3000/; then
+  echo "Starting web dev server…"
+  (cd "$ROOT" && nohup npm run dev -w @vault/web > "$RUN/web.log" 2>&1 &)
+  for _ in $(seq 1 60); do curl -s -o /dev/null -m 3 http://localhost:3000/ && break; sleep 1; done
+fi
+
 pkill -f "scripts/dev-proxy.mjs" 2>/dev/null || true
 pkill -f "cloudflared tunnel" 2>/dev/null || true
 nohup node "$ROOT/scripts/dev-proxy.mjs" > "$RUN/proxy.log" 2>&1 &
