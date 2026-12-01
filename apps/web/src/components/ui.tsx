@@ -20,14 +20,14 @@ export function Button({
       {...rest}
       disabled={disabled || loading}
       className={clsx(
-        'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition select-none',
+        'inline-flex items-center justify-center gap-2 rounded-2xl font-semibold transition select-none active:scale-[0.98]',
         'disabled:cursor-not-allowed disabled:opacity-45',
         size === 'sm' && 'h-8 px-3 text-xs',
         size === 'md' && 'h-10 px-4 text-sm',
-        size === 'lg' && 'h-12 px-6 text-base',
-        variant === 'primary' && 'bg-lime text-ink-950 shadow-[0_0_0_1px_rgb(198_244_50/0.4),0_8px_24px_-8px_rgb(198_244_50/0.5)] hover:brightness-110 active:brightness-95',
-        variant === 'secondary' && 'border border-ink-600 bg-ink-800 text-ink-100 hover:border-ink-500 hover:bg-ink-750',
-        variant === 'ghost' && 'text-ink-300 hover:bg-ink-800 hover:text-ink-100',
+        size === 'lg' && 'h-13 px-7 text-base',
+        variant === 'primary' && 'bg-gradient-to-b from-[#d9ff6e] to-lime text-ink-950 shadow-[0_0_0_1px_rgb(200_255_61/0.5),0_12px_32px_-10px_rgb(200_255_61/0.6)] hover:brightness-105',
+        variant === 'secondary' && 'border border-white/10 bg-white/[0.04] text-ink-100 hover:border-white/20 hover:bg-white/[0.07]',
+        variant === 'ghost' && 'text-ink-300 hover:bg-white/[0.05] hover:text-ink-100',
         variant === 'danger' && 'border border-danger/50 bg-danger/10 text-danger hover:bg-danger/20',
         className,
       )}
@@ -73,11 +73,11 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-6" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/70 p-0 backdrop-blur-md sm:items-center sm:p-6" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"
-        className={clsx('panel animate-pop max-h-[92vh] w-full overflow-auto rounded-b-none sm:rounded-b-[14px]', wide ? 'max-w-3xl' : 'max-w-md')}
+        className={clsx('panel animate-pop max-h-[92vh] w-full overflow-auto rounded-b-none bg-ink-900/95 pb-safe sm:rounded-b-[20px]', wide ? 'max-w-3xl' : 'max-w-md')}
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b hairline px-5 py-4">
@@ -97,7 +97,7 @@ export function Input({ className, ...rest }: InputHTMLAttributes<HTMLInputEleme
     <input
       {...rest}
       className={clsx(
-        'h-10 w-full rounded-xl border border-ink-600 bg-ink-900 px-3 text-sm text-ink-100 placeholder:text-ink-400',
+        'h-11 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-ink-100 placeholder:text-ink-400',
         'focus:border-lime/60 focus:outline-none',
         className,
       )}
@@ -117,14 +117,14 @@ export function Field({ label, hint, children }: { label: ReactNode; hint?: Reac
 
 export function Tabs<T extends string>({ value, onChange, items }: { value: T; onChange: (v: T) => void; items: { value: T; label: ReactNode }[] }) {
   return (
-    <div className="flex gap-1 overflow-x-auto rounded-xl border hairline bg-ink-900 p-1">
+    <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-2xl border hairline bg-white/[0.03] p-1">
       {items.map((it) => (
         <button
           key={it.value}
           onClick={() => onChange(it.value)}
           className={clsx(
-            'shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium transition',
-            value === it.value ? 'bg-ink-700 text-ink-100' : 'text-ink-300 hover:text-ink-100',
+            'shrink-0 rounded-xl px-3.5 py-1.5 text-sm font-medium transition',
+            value === it.value ? 'bg-white/10 text-ink-100 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]' : 'text-ink-300 hover:text-ink-100',
           )}
         >
           {it.label}

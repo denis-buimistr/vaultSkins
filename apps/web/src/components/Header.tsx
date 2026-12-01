@@ -1,24 +1,27 @@
 'use client';
 
 import clsx from 'clsx';
-import { LogOut, Plus, Shield, User } from 'lucide-react';
+import { ArrowUpRight, Boxes, LogOut, Plus, Shield, ShieldCheck, User } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { money } from '@/lib/format';
 import { useSession } from '@/lib/session';
 import { useDeposit } from './DepositModal';
-import { Button } from './ui';
 
-export function Logo() {
+export function Logo({ compact }: { compact?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Vault home">
-      <span className="relative grid size-8 place-items-center rounded-full border-2 border-lime/80 shadow-[0_0_18px_rgb(198_244_50/0.35)]">
-        <span className="size-3 rounded-full border-2 border-lime" />
-        <span className="absolute h-0.5 w-5 bg-lime/80" />
+    <Link href="/" className="group flex items-center gap-2.5" aria-label="Vault home">
+      <span className="relative grid size-9 place-items-center">
+        <span className="absolute inset-0 rounded-full border-2 border-lime/90 shadow-[0_0_20px_rgb(200_255_61/0.45)] transition group-hover:rotate-90" />
+        <span className="absolute inset-[7px] rounded-full border border-lime/50" />
+        <span className="size-2 rounded-full bg-lime shadow-[0_0_10px_var(--color-lime)]" />
+        {[0, 90, 180, 270].map((r) => (
+          <span key={r} className="absolute h-[3px] w-1 rounded-full bg-lime" style={{ transform: `rotate(${r}deg) translateX(15px)` }} />
+        ))}
       </span>
-      <span className="font-display text-lg font-bold tracking-[0.18em]">VAULT</span>
+      {!compact && <span className="font-display text-[17px] font-bold tracking-[0.22em]">VAULT</span>}
     </Link>
   );
 }
@@ -31,16 +34,19 @@ function SteamGlyph() {
   );
 }
 
-export function SteamButton({ className }: { className?: string }) {
+export function SteamButton({ className, label }: { className?: string; label?: string }) {
   const t = useTranslations('nav');
   const { login } = useSession();
   return (
     <button
       onClick={() => login()}
-      className={clsx('inline-flex h-10 items-center gap-2 rounded-xl bg-[#171a21] px-4 text-sm font-semibold text-white ring-1 ring-[#2a475e] transition hover:bg-[#1b2838]', className)}
+      className={clsx(
+        'inline-flex h-10 items-center gap-2 rounded-2xl bg-gradient-to-b from-[#2a475e] to-[#171a21] px-4 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_0_0_1px_rgb(102_192_244/0.35)] transition hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_1px_rgb(102_192_244/0.7),0_8px_24px_-8px_rgb(102_192_244/0.6)]',
+        className,
+      )}
     >
       <SteamGlyph />
-      {t('signIn')}
+      <span className="whitespace-nowrap">{label ?? t('signIn')}</span>
     </button>
   );
 }
@@ -49,7 +55,7 @@ function LocaleSwitch() {
   const locale = useLocale();
   const router = useRouter();
   return (
-    <div className="flex rounded-lg border hairline p-0.5 font-mono text-[11px]">
+    <div className="flex rounded-xl border hairline bg-white/[0.03] p-0.5 font-mono text-[11px]">
       {(['en', 'ru'] as const).map((l) => (
         <button
           key={l}
@@ -57,7 +63,7 @@ function LocaleSwitch() {
             document.cookie = `vault_locale=${l}; path=/; max-age=31536000; samesite=lax`;
             router.refresh();
           }}
-          className={clsx('rounded-md px-1.5 py-0.5 uppercase', locale === l ? 'bg-ink-700 text-ink-100' : 'text-ink-400 hover:text-ink-200')}
+          className={clsx('rounded-lg px-2 py-1 uppercase transition', locale === l ? 'bg-white/10 text-ink-100' : 'text-ink-400 hover:text-ink-200')}
         >
           {l}
         </button>
@@ -66,13 +72,74 @@ function LocaleSwitch() {
   );
 }
 
+function BalancePill() {
+  const locale = useLocale();
+  const { me } = useSession();
+  const openDeposit = useDeposit();
+  if (!me) return null;
+  return (
+    <button onClick={openDeposit} className="group flex h-10 items-center gap-2 rounded-2xl border hairline bg-white/[0.04] pr-1 pl-3.5 transition hover:border-lime/40">
+      <span className="font-mono text-sm font-semibold text-ink-100 tabular">{money(me.balanceCents, locale)}</span>
+      <span className="grid size-8 place-items-center rounded-xl bg-gradient-to-b from-[#d9ff6e] to-lime text-ink-950 shadow-[0_6px_16px_-6px_rgb(200_255_61/0.8)] transition group-hover:scale-105">
+        <Plus className="size-4" strokeWidth={3} />
+      </span>
+    </button>
+  );
+}
+
+function UserMenu() {
+  const t = useTranslations('nav');
+  const { me, logout } = useSession();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const close = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpen(false);
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, []);
+  if (!me) return null;
+  return (
+    <div className="relative" ref={ref}>
+      <button onClick={() => setOpen((o) => !o)} className="relative size-10 overflow-hidden rounded-2xl border hairline bg-white/[0.04] transition hover:border-white/25" aria-label="Account">
+        {me.avatarUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={me.avatarUrl} alt="" className="size-full object-cover" />
+        ) : (
+          <span className="grid size-full place-items-center font-display text-sm font-bold text-lime">{me.nickname.slice(0, 1).toUpperCase()}</span>
+        )}
+      </button>
+      {open && (
+        <div className="glass animate-fade-in absolute right-0 mt-2 w-60 rounded-2xl p-1.5 shadow-2xl">
+          <div className="px-3 py-2">
+            <div className="truncate text-sm font-semibold">{me.nickname}</div>
+            <div className="font-mono text-[10px] text-ink-400">{me.steamId}</div>
+          </div>
+          <Link href="/profile" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink-200 hover:bg-white/[0.06]">
+            <User className="size-4" /> {t('profile')}
+          </Link>
+          {me.role !== 'user' && (
+            <Link href="/admin" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-brass hover:bg-white/[0.06]">
+              <Shield className="size-4" /> {t('admin')}
+            </Link>
+          )}
+          <button onClick={() => logout()} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink-300 hover:bg-white/[0.06]">
+            <LogOut className="size-4" /> {t('signOut')}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function isActive(pathname: string, href: string) {
+  if (href === '/') return pathname === '/' || pathname.startsWith('/case');
+  return pathname.startsWith(href);
+}
+
 export function Header() {
   const t = useTranslations('nav');
-  const locale = useLocale();
   const pathname = usePathname();
-  const { me, session, loading, logout, devLogin } = useSession();
-  const openDeposit = useDeposit();
-  const [menu, setMenu] = useState(false);
+  const { me, session, loading, devLogin } = useSession();
 
   const nav = [
     { href: '/', label: t('cases') },
@@ -81,92 +148,95 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b hairline bg-ink-950/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4">
-        <Logo />
-        <nav className="ml-4 hidden items-center gap-1 md:flex">
+    <header className="sticky top-0 z-40 border-b hairline bg-ink-950/70 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
+        <div className="sm:hidden">
+          <Logo compact />
+        </div>
+        <div className="hidden sm:block">
+          <Logo />
+        </div>
+        <nav className="ml-6 hidden items-center gap-1 rounded-2xl border hairline bg-white/[0.02] p-1 md:flex">
           {nav.map((n) => (
             <Link
               key={n.href}
               href={n.href}
               className={clsx(
-                'rounded-lg px-3 py-2 text-sm font-medium transition',
-                (n.href === '/' ? pathname === '/' || pathname.startsWith('/case') : pathname.startsWith(n.href)) ? 'text-lime' : 'text-ink-300 hover:text-ink-100',
+                'rounded-xl px-4 py-1.5 text-sm font-medium transition',
+                isActive(pathname, n.href) ? 'bg-white/10 text-ink-100 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]' : 'text-ink-300 hover:text-ink-100',
               )}
             >
               {n.label}
             </Link>
           ))}
           {me && me.role !== 'user' && (
-            <Link href="/admin" className={clsx('flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium', pathname.startsWith('/admin') ? 'text-brass' : 'text-ink-300 hover:text-brass')}>
+            <Link href="/admin" className={clsx('flex items-center gap-1.5 rounded-xl px-4 py-1.5 text-sm font-medium transition', pathname.startsWith('/admin') ? 'bg-brass/15 text-brass' : 'text-ink-300 hover:text-brass')}>
               <Shield className="size-3.5" /> {t('admin')}
             </Link>
           )}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <LocaleSwitch />
+          <div className="hidden sm:block">
+            <LocaleSwitch />
+          </div>
           {loading ? null : me ? (
             <>
-              <button onClick={openDeposit} className="flex h-10 items-center gap-2 rounded-xl border border-ink-600 bg-ink-850 pr-1 pl-3 transition hover:border-lime/50">
-                <span className="font-mono text-sm font-semibold text-ink-100 tabular">{money(me.balanceCents, locale)}</span>
-                <span className="grid size-8 place-items-center rounded-lg bg-lime text-ink-950">
-                  <Plus className="size-4" strokeWidth={3} />
-                </span>
-              </button>
-              <div className="relative">
-                <button onClick={() => setMenu((m) => !m)} className="flex size-10 items-center justify-center overflow-hidden rounded-xl border border-ink-600 bg-ink-800">
-                  {me.avatarUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={me.avatarUrl} alt="" className="size-full object-cover" />
-                  ) : (
-                    <User className="size-4 text-ink-300" />
-                  )}
-                </button>
-                {menu && (
-                  <div className="panel animate-fade-in absolute right-0 mt-2 w-56 p-1.5 shadow-2xl" onMouseLeave={() => setMenu(false)}>
-                    <div className="truncate px-3 py-2 text-sm font-semibold">{me.nickname}</div>
-                    <Link href="/profile" onClick={() => setMenu(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-200 hover:bg-ink-700">
-                      <User className="size-4" /> {t('profile')}
-                    </Link>
-                    <Link href="/upgrade" onClick={() => setMenu(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-200 hover:bg-ink-700 md:hidden">
-                      {t('upgrade')}
-                    </Link>
-                    {me.role !== 'user' && (
-                      <Link href="/admin" onClick={() => setMenu(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-brass hover:bg-ink-700 md:hidden">
-                        <Shield className="size-4" /> {t('admin')}
-                      </Link>
-                    )}
-                    <button onClick={() => logout()} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-300 hover:bg-ink-700">
-                      <LogOut className="size-4" /> {t('signOut')}
-                    </button>
-                  </div>
-                )}
+              <BalancePill />
+              <div className="hidden md:block">
+                <UserMenu />
               </div>
             </>
           ) : (
             <>
               {session?.devLoginEnabled && (
                 <div className="hidden gap-1 lg:flex">
-                  <Button variant="ghost" size="sm" onClick={() => devLogin('user')}>
+                  <button onClick={() => devLogin('user')} className="rounded-xl px-3 py-2 text-xs text-ink-400 hover:bg-white/[0.05] hover:text-ink-100">
                     {t('devLogin')}
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={() => devLogin('admin')}>
+                  </button>
+                  <button onClick={() => devLogin('admin')} className="rounded-xl px-3 py-2 text-xs text-ink-400 hover:bg-white/[0.05] hover:text-ink-100">
                     {t('devAdmin')}
-                  </Button>
+                  </button>
                 </div>
               )}
-              <SteamButton />
+              <SteamButton className="hidden sm:inline-flex" />
+              <SteamButton className="sm:hidden" label="Steam" />
             </>
           )}
         </div>
       </div>
-      <nav className="flex gap-1 overflow-x-auto border-t hairline px-4 py-1.5 md:hidden">
-        {nav.map((n) => (
-          <Link key={n.href} href={n.href} className={clsx('shrink-0 rounded-lg px-3 py-1 text-sm', pathname === n.href ? 'bg-ink-800 text-lime' : 'text-ink-300')}>
-            {n.label}
-          </Link>
-        ))}
-      </nav>
     </header>
+  );
+}
+
+/** Phone navigation: fixed bottom tab bar with a raised centre action. */
+export function MobileNav() {
+  const t = useTranslations('nav');
+  const pathname = usePathname();
+  const { me, login } = useSession();
+  const openDeposit = useDeposit();
+  const item = (href: string, label: string, Icon: typeof Boxes) => (
+    <Link href={href} className={clsx('flex flex-1 flex-col items-center gap-1 py-2 text-[10px] font-medium transition', isActive(pathname, href) ? 'text-lime' : 'text-ink-400')}>
+      <Icon className="size-5" strokeWidth={isActive(pathname, href) ? 2.4 : 1.8} />
+      {label}
+    </Link>
+  );
+  return (
+    <nav className="glass pb-safe fixed inset-x-0 bottom-0 z-40 border-x-0 border-b-0 md:hidden">
+      <div className="mx-auto flex max-w-md items-end px-2">
+        {item('/', t('cases'), Boxes)}
+        {item('/upgrade', t('upgrade'), ArrowUpRight)}
+        <div className="flex flex-1 justify-center">
+          <button
+            onClick={() => (me ? openDeposit() : login())}
+            className="-mt-6 grid size-14 place-items-center rounded-2xl bg-gradient-to-b from-[#d9ff6e] to-lime text-ink-950 shadow-[0_0_0_4px_var(--color-ink-950),0_12px_30px_-6px_rgb(200_255_61/0.7)] active:scale-95"
+            aria-label={t('deposit')}
+          >
+            <Plus className="size-6" strokeWidth={3} />
+          </button>
+        </div>
+        {item('/fairness', t('fairnessShort'), ShieldCheck)}
+        {me && me.role !== 'user' && pathname.startsWith('/admin') ? item('/admin', t('admin'), Shield) : item('/profile', t('profile'), User)}
+      </div>
+    </nav>
   );
 }

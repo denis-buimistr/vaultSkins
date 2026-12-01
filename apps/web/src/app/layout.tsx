@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono, Unbounded } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale } from 'next-intl/server';
 import { Footer } from '@/components/Footer';
-import { Header } from '@/components/Header';
+import { Header, MobileNav } from '@/components/Header';
 import { LiveTicker } from '@/components/LiveTicker';
 import { Providers } from '@/components/Providers';
 import './globals.css';
@@ -17,19 +17,21 @@ export const metadata: Metadata = {
   description: 'Open CS2 cases with published odds, live RTP and provably fair results you can verify yourself.',
 };
 
-export const viewport: Viewport = { themeColor: '#07090c' };
+export const viewport: Viewport = { themeColor: '#05070a', viewportFit: 'cover' };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
   return (
     <html lang={locale} className={`${unbounded.variable} ${inter.variable} ${mono.variable}`}>
-      <body className="min-h-dvh">
+      <body className="min-h-dvh pb-24 md:pb-0">
+        <div className="ambient" aria-hidden />
         <NextIntlClientProvider>
           <Providers>
             <Header />
             <LiveTicker />
-            <main className="mx-auto max-w-7xl px-4 pt-6">{children}</main>
+            <main className="mx-auto max-w-7xl px-4 pt-5 sm:pt-8">{children}</main>
             <Footer />
+            <MobileNav />
           </Providers>
         </NextIntlClientProvider>
       </body>

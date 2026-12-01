@@ -1,45 +1,65 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink-950: #07090c;
-  --color-ink-900: #0b0e13;
-  --color-ink-850: #10141a;
-  --color-ink-800: #151a21;
-  --color-ink-750: #1a2029;
-  --color-ink-700: #212833;
-  --color-ink-600: #2c3541;
-  --color-ink-500: #3d4856;
-  --color-ink-400: #687484;
-  --color-ink-300: #98a3b1;
-  --color-ink-200: #c8d0d9;
-  --color-ink-100: #eef2f6;
+  --color-ink-950: #05070a;
+  --color-ink-900: #090c11;
+  --color-ink-850: #0e1218;
+  --color-ink-800: #131821;
+  --color-ink-750: #192029;
+  --color-ink-700: #212a35;
+  --color-ink-600: #2d3744;
+  --color-ink-500: #3f4b5a;
+  --color-ink-400: #6b7787;
+  --color-ink-300: #9aa6b4;
+  --color-ink-200: #c9d2dc;
+  --color-ink-100: #f1f4f8;
 
-  --color-lime: #c6f432;
-  --color-lime-dim: #9fc523;
-  --color-brass: #e4ae39;
-  --color-danger: #ff5a5f;
+  --color-lime: #c8ff3d;
+  --color-lime-dim: #9fcf22;
+  --color-violet: #8b5cff;
+  --color-cyan: #3de0ff;
+  --color-brass: #f2b544;
+  --color-danger: #ff5a6a;
   --color-ok: #3ddc97;
 
   --font-display: var(--font-unbounded), ui-sans-serif, system-ui;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
-  --animate-fade-in: fade-in 0.25s ease-out both;
-  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-  --animate-ticker: ticker-in 0.4s ease-out both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-pop: pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-ticker: ticker-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-spin-slower: spin 70s linear infinite reverse;
+  --animate-shine: shine 3.5s ease-in-out infinite;
+  --animate-rays: spin 14s linear infinite;
+  --animate-pulse-glow: pulse-glow 2.4s ease-in-out infinite;
 }
 
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes pop {
-  from { opacity: 0; transform: scale(0.85); }
+  from { opacity: 0; transform: scale(0.8); }
   to { opacity: 1; transform: none; }
 }
 @keyframes ticker-in {
-  from { opacity: 0; transform: translateX(-24px); }
+  from { opacity: 0; transform: translateX(-28px) scale(0.9); }
   to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(220%) skewX(-20deg); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
 }
 
 :root {
@@ -55,10 +75,35 @@ body {
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ambient background: two soft color fields + film grain */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 600px at 85% -5%, rgb(139 92 255 / 0.14), transparent 60%),
+    radial-gradient(800px 500px at 5% 0%, rgb(200 255 61 / 0.07), transparent 60%),
+    radial-gradient(1000px 700px at 50% 120%, rgb(61 224 255 / 0.06), transparent 60%),
+    var(--color-ink-950);
+}
+.ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.grid-lines {
   background-image:
-    radial-gradient(1200px 500px at 85% -10%, rgb(198 244 50 / 0.06), transparent 60%),
-    radial-gradient(900px 500px at -10% 10%, rgb(80 120 255 / 0.06), transparent 60%);
-  background-attachment: fixed;
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
 
 ::selection {
@@ -66,28 +111,63 @@ body {
   color: var(--color-ink-950);
 }
 
-/* Subtle machined-metal surface used by panels */
+/* Surfaces */
 .panel {
-  background: linear-gradient(180deg, var(--color-ink-850), var(--color-ink-900));
-  border: 1px solid var(--color-ink-700);
-  border-radius: 14px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01));
+  border: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
 }
-
+.glass {
+  background: rgb(14 18 24 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.07);
+  backdrop-filter: blur(18px) saturate(140%);
+}
 .hairline {
-  border-color: var(--color-ink-700);
+  border-color: rgb(255 255 255 / 0.07);
 }
-
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-lime) 0%, #e8ffb0 40%, var(--color-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ring-glow {
+  box-shadow:
+    0 0 0 1px rgb(200 255 61 / 0.45),
+    0 10px 40px -10px rgb(200 255 61 / 0.55);
+}
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.18), transparent);
+  animation: var(--animate-shine);
+  pointer-events: none;
+}
 .tabular {
   font-variant-numeric: tabular-nums;
 }
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
 
-/* Scrollbar */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--color-ink-600) transparent;
 }
 
-/* Focus ring */
 :focus-visible {
   outline: 2px solid var(--color-lime);
   outline-offset: 2px;
@@ -98,6 +178,7 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

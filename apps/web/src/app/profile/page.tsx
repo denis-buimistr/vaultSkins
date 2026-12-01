@@ -40,17 +40,29 @@ function Profile() {
 
   return (
     <div className="space-y-6">
-      <section className="panel flex flex-wrap items-center gap-6 p-5">
-        <div className="size-16 overflow-hidden rounded-2xl border hairline bg-ink-800">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {me.avatarUrl && <img src={me.avatarUrl} alt="" className="size-full object-cover" />}
+      <section className="panel relative overflow-hidden p-5">
+        <div className="pointer-events-none absolute -top-20 -right-20 size-60 rounded-full bg-violet/20 blur-[80px]" />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
+          <div className="flex min-w-0 flex-1 items-center gap-4">
+            <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-lime/30 bg-lime/10 font-display text-2xl font-bold text-lime">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {me.avatarUrl ? <img src={me.avatarUrl} alt="" className="size-full object-cover" /> : me.nickname.slice(0, 1).toUpperCase()}
+            </div>
+            <div className="min-w-0">
+              <div className="truncate font-display text-xl font-semibold">{me.nickname}</div>
+              <div className="text-xs text-ink-400">{t('memberSince', { date: date(me.createdAt, locale) })}</div>
+              <div className="truncate font-mono text-[10px] text-ink-500">SteamID {me.steamId}</div>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-3">
+            <div className="rounded-2xl border hairline bg-white/[0.03] px-4 py-3">
+              <Stat label={t('balance')} value={<span className="text-lime">{money(me.balanceCents, locale)}</span>} />
+            </div>
+            <div className="rounded-2xl border hairline bg-white/[0.03] px-4 py-3">
+              <Stat label={t('inventoryValue')} value={money(inv?.ownedValueCents ?? 0, locale)} />
+            </div>
+          </div>
         </div>
-        <div className="min-w-0 flex-1">
-          <div className="truncate font-display text-xl font-semibold">{me.nickname}</div>
-          <div className="text-xs text-ink-400">{t('memberSince', { date: date(me.createdAt, locale) })} · SteamID {me.steamId}</div>
-        </div>
-        <Stat label={t('balance')} value={money(me.balanceCents, locale)} />
-        <Stat label={t('inventoryValue')} value={money(inv?.ownedValueCents ?? 0, locale)} />
       </section>
 
       <Tabs<Tab>

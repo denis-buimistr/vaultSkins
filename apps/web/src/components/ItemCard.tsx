@@ -32,18 +32,18 @@ export function ItemCard({
       tabIndex={onClick ? 0 : undefined}
       onKeyDown={onClick ? (e) => (e.key === 'Enter' || e.key === ' ') && onClick() : undefined}
       className={clsx(
-        'group relative flex flex-col overflow-hidden rounded-xl border bg-ink-850 transition',
-        onClick && 'cursor-pointer hover:-translate-y-0.5',
-        selected ? 'border-lime shadow-[0_0_0_1px_var(--color-lime)]' : 'border-ink-700 hover:border-ink-500',
+        'group relative flex flex-col overflow-hidden rounded-2xl border bg-gradient-to-b from-ink-850 to-ink-900 transition duration-300',
+        onClick && 'cursor-pointer hover:-translate-y-0.5 active:scale-[0.98]',
+        selected ? 'border-lime shadow-[0_0_0_1px_var(--color-lime),0_10px_30px_-12px_rgb(200_255_61/0.6)]' : 'border-white/[0.07] hover:border-white/20',
         dim && 'opacity-50',
       )}
       style={{ ['--rc' as string]: item.rarityColor }}
     >
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-24 opacity-40 transition group-hover:opacity-60"
-        style={{ background: `radial-gradient(70% 90% at 50% 0%, ${item.rarityColor}55, transparent 70%)` }}
+        className="pointer-events-none absolute inset-0 opacity-50 transition duration-300 group-hover:opacity-90"
+        style={{ background: `radial-gradient(80% 60% at 50% 35%, ${item.rarityColor}40, transparent 70%)` }}
       />
-      <div className="absolute inset-x-0 bottom-0 h-[3px]" style={{ background: item.rarityColor }} />
+      <div className="absolute inset-x-4 bottom-0 h-[2px] rounded-full" style={{ background: item.rarityColor, boxShadow: `0 0 12px ${item.rarityColor}` }} />
       <div className="relative flex items-center justify-between px-2.5 pt-2">
         {item.wear ? <span className="font-mono text-[10px] text-ink-300">{item.wear}</span> : <span />}
         {topRight}

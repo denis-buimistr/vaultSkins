@@ -9,7 +9,8 @@
     "signIn": "Sign in through Steam",
     "signOut": "Sign out",
     "devLogin": "Dev login",
-    "devAdmin": "Dev admin"
+    "devAdmin": "Dev admin",
+    "fairnessShort": "Fair"
   },
   "home": {
     "title": "Every odd on the table.",
@@ -25,7 +26,29 @@
       "official": "Official CS2 cases"
     },
     "rtp": "RTP",
-    "items": "{count} items"
+    "items": "{count} items",
+    "titleA": "Open cases.",
+    "titleB": "See every odd.",
+    "cta": "Open a case",
+    "how": "How fairness works",
+    "all": "All",
+    "search": "Search cases…",
+    "sort": {
+      "popular": "Popular",
+      "priceAsc": "Cheapest",
+      "priceDesc": "Priciest",
+      "rtp": "Best RTP"
+    },
+    "spotlight": "Case of the day",
+    "features": {
+      "oddsT": "Open odds",
+      "oddsD": "Every skin shows its exact chance and ticket range. Odds are versioned — changes are public.",
+      "fairT": "Provably fair",
+      "fairD": "Results come from a seed we commit to before you play. Verify any roll in your browser.",
+      "sellT": "Instant sell or withdraw",
+      "sellD": "Sell drops back at market price or withdraw to Steam via a marketplace — no bots."
+    },
+    "empty": "No cases match"
   },
   "case": {
     "back": "All cases",
@@ -50,7 +73,12 @@
     "again": "Open again",
     "sold": "Sold",
     "fairness": "Roll {roll} · ticket {ticket} · nonce {nonce}",
-    "verify": "How is this verified?"
+    "verify": "How is this verified?",
+    "rarityGroups": "By rarity",
+    "chanceOfTier": "{pct} total",
+    "won": "You won",
+    "sound": "Sound",
+    "contentsCount": "{count} skins"
   },
   "upgrade": {
     "title": "Upgrade",

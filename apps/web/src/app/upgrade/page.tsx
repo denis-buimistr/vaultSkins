@@ -102,67 +102,70 @@ export default function UpgradePage() {
         <p className="mt-1 max-w-2xl text-sm text-ink-400">{t('subtitle')}</p>
       </div>
 
-      <section className="panel grid items-center gap-6 p-5 lg:grid-cols-[1fr_300px_1fr]">
-        <div className="space-y-3">
-          <div className="text-xs tracking-widest text-ink-400 uppercase">{t('stake')}</div>
-          <div className="font-mono text-3xl font-bold tabular">{money(stake, locale)}</div>
-          <div className="flex flex-wrap gap-2">
-            {stakeItems.map((i) => (
-              <div key={i.id} className="w-20">
-                <ItemCard item={i.item} locale={locale} compact onClick={() => setSelected((s) => s.filter((x) => x !== i.id))} />
+      <section className="panel relative overflow-hidden p-4 sm:p-6">
+        <div className="grid-lines pointer-events-none absolute inset-0 opacity-60" />
+        <div className="pointer-events-none absolute top-1/2 left-1/2 size-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[90px]" />
+        <div className="relative grid grid-cols-2 items-center gap-4 lg:grid-cols-[1fr_320px_1fr] lg:gap-8">
+          <div className="order-2 space-y-3 lg:order-1">
+            <div className="text-[10px] tracking-widest text-ink-400 uppercase">{t('stake')}</div>
+            <div className="font-mono text-2xl font-bold tabular sm:text-3xl">{money(stake, locale)}</div>
+            <div className="flex flex-wrap gap-1.5">
+              {stakeItems.map((i) => (
+                <div key={i.id} className="w-16 sm:w-20">
+                  <ItemCard item={i.item} locale={locale} compact onClick={() => setSelected((s) => s.filter((x) => x !== i.id))} />
+                </div>
+              ))}
+            </div>
+            <Field label={t('addBalance')}>
+              <Input inputMode="decimal" value={balanceStake} onChange={(e) => setBalanceStake(e.target.value)} className="max-w-36" />
+            </Field>
+          </div>
+
+          <div className="relative order-1 col-span-2 mx-auto aspect-square w-full max-w-[260px] lg:order-2 lg:col-span-1 lg:max-w-[320px]">
+            <svg viewBox="0 0 280 280" className="absolute inset-0 -rotate-90">
+              <circle cx="140" cy="140" r={arc.r} fill="none" stroke="rgb(255 255 255 / 0.06)" strokeWidth="18" />
+              <circle
+                cx="140"
+                cy="140"
+                r={arc.r}
+                fill="none"
+                stroke="var(--color-lime)"
+                strokeWidth="18"
+                strokeLinecap="round"
+                strokeDasharray={`${arc.len} ${arc.c}`}
+                style={{ transition: 'stroke-dasharray 0.4s ease', filter: 'drop-shadow(0 0 10px rgb(200 255 61 / 0.6))' }}
+              />
+              {Array.from({ length: 60 }).map((_, i) => (
+                <line key={i} x1="140" y1="4" x2="140" y2={i % 5 === 0 ? 13 : 9} stroke="rgb(255 255 255 / 0.18)" strokeWidth="1.5" transform={`rotate(${i * 6} 140 140)`} />
+              ))}
+            </svg>
+            <div className="absolute inset-0" style={{ transform: `rotate(${rotation}deg)`, transition: spinning ? 'transform 4s cubic-bezier(0.12, 0.75, 0.15, 1)' : 'none' }}>
+              <div className="absolute top-0 left-1/2 h-9 w-1.5 -translate-x-1/2 rounded-full bg-white shadow-[0_0_14px_white]" />
+            </div>
+            <div className="absolute inset-[16%] flex flex-col items-center justify-center rounded-full border hairline bg-ink-950/80 backdrop-blur">
+              <div className="text-[10px] tracking-widest text-ink-400 uppercase">{t('chance')}</div>
+              <div className={clsx('font-mono text-3xl font-bold tabular sm:text-4xl', result ? (result.win ? 'text-ok' : 'text-danger') : 'text-lime')}>{(chance * 100).toFixed(2)}%</div>
+              {result && <div className="mt-1 font-mono text-xs text-ink-300">{result.win ? t('win') : t('lose')}</div>}
+            </div>
+          </div>
+
+          <div className="order-3 space-y-3">
+            <div className="text-[10px] tracking-widest text-ink-400 uppercase">{t('target')}</div>
+            {target ? (
+              <div className="w-28 sm:w-40">
+                <ItemCard item={target} locale={locale} selected onClick={() => setTarget(null)} />
               </div>
-            ))}
+            ) : (
+              <p className="text-sm text-ink-400">{t('pickTarget')}</p>
+            )}
           </div>
-          <Field label={t('addBalance')}>
-            <Input inputMode="decimal" value={balanceStake} onChange={(e) => setBalanceStake(e.target.value)} className="max-w-40" />
-          </Field>
-        </div>
 
-        <div className="relative mx-auto size-[280px]">
-          <svg viewBox="0 0 280 280" className="absolute inset-0 -rotate-90">
-            <circle cx="140" cy="140" r={arc.r} fill="none" stroke="var(--color-ink-700)" strokeWidth="16" />
-            <circle
-              cx="140"
-              cy="140"
-              r={arc.r}
-              fill="none"
-              stroke="var(--color-lime)"
-              strokeWidth="16"
-              strokeDasharray={`${arc.len} ${arc.c}`}
-              style={{ transition: 'stroke-dasharray 0.4s ease', filter: 'drop-shadow(0 0 8px rgb(198 244 50 / 0.5))' }}
-            />
-            {Array.from({ length: 60 }).map((_, i) => (
-              <line key={i} x1="140" y1="6" x2="140" y2={i % 5 === 0 ? 16 : 11} stroke="var(--color-ink-600)" strokeWidth="1.5" transform={`rotate(${i * 6} 140 140)`} />
-            ))}
-          </svg>
-          <div
-            className="absolute inset-0"
-            style={{ transform: `rotate(${rotation}deg)`, transition: spinning ? 'transform 4s cubic-bezier(0.12, 0.75, 0.15, 1)' : 'none' }}
-          >
-            <div className="absolute top-1 left-1/2 h-10 w-1 -translate-x-1/2 rounded-full bg-ink-100 shadow-[0_0_10px_white]" />
+          <div className="order-4 col-span-2 space-y-2 lg:col-span-3">
+            <Button size="lg" className="w-full" disabled={!valid || spinning} loading={busy} onClick={roll}>
+              {spinning ? t('rolling') : t('roll')}
+            </Button>
+            <p className="text-center font-mono text-[10px] text-ink-500">{t('houseEdge', { edge: Math.round(edge * 100) })}</p>
           </div>
-          <div className="absolute inset-12 flex flex-col items-center justify-center rounded-full border hairline bg-ink-900">
-            <div className="text-[10px] tracking-widest text-ink-400 uppercase">{t('chance')}</div>
-            <div className={clsx('font-mono text-4xl font-bold tabular', result ? (result.win ? 'text-ok' : 'text-danger') : 'text-lime')}>
-              {(chance * 100).toFixed(2)}%
-            </div>
-            {result && <div className="mt-1 font-mono text-xs text-ink-300">{result.win ? t('win') : t('lose')}</div>}
-          </div>
-        </div>
-
-        <div className="space-y-3">
-          <div className="text-xs tracking-widest text-ink-400 uppercase">{t('target')}</div>
-          {target ? (
-            <div className="w-40">
-              <ItemCard item={target} locale={locale} selected onClick={() => setTarget(null)} />
-            </div>
-          ) : (
-            <p className="text-sm text-ink-400">{t('pickTarget')}</p>
-          )}
-          <Button size="lg" className="w-full" disabled={!valid || spinning} loading={busy} onClick={roll}>
-            {spinning ? t('rolling') : t('roll')}
-          </Button>
-          <p className="font-mono text-[10px] text-ink-500">{t('houseEdge', { edge: Math.round(edge * 100) })}</p>
         </div>
       </section>
 
