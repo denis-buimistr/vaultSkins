@@ -21,6 +21,14 @@ import org.springframework.web.bind.annotation.RestController;
 public class GameController {
 
     private final GameService games;
+    private final gg.vault.common.VaultProperties props;
+
+    /** Public game parameters so the client can preview chances exactly as the server computes them. */
+    @GetMapping("/config")
+    public java.util.Map<String, Object> config() {
+        return java.util.Map.of("upgradeHouseEdge", props.game().upgradeHouseEdge(), "maxOpenCount", props.game().maxOpenCount(),
+                "upgradeMinChance", gg.vault.catalog.Economy.UPGRADE_MIN_CHANCE, "upgradeMaxChance", gg.vault.catalog.Economy.UPGRADE_MAX_CHANCE);
+    }
 
     public record OpenRequest(@Min(1) @Max(10) int count) {}
 

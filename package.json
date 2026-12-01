@@ -4,20 +4,20 @@
   "version": "0.1.0",
   "workspaces": [
     "packages/*",
-    "apps/*"
+    "apps/web"
   ],
   "scripts": {
-    "infra:up": "docker compose up -d postgres redis",
+    "infra:up": "docker compose up -d --wait postgres redis",
     "infra:down": "docker compose down",
     "build:shared": "npm run build -w @vault/shared",
-    "db:migrate": "npm run db:migrate -w @vault/api",
-    "db:seed": "npm run db:seed -w @vault/api",
-    "dev:api": "npm run dev -w @vault/api",
+    "dev:api": "cd apps/api && SPRING_PROFILES_ACTIVE=dev ./gradlew bootRun",
     "dev:web": "npm run dev -w @vault/web",
-    "dev": "npm run build:shared && concurrently -n api,web -c cyan,magenta \"npm run dev:api\" \"npm run dev:web\"",
-    "setup": "npm run infra:up && npm run build:shared && npm run db:migrate && npm run db:seed",
-    "test": "npm run build:shared && npm run test -w @vault/shared && npm run test -w @vault/api",
-    "typecheck": "npm run build:shared && npm run typecheck -w @vault/api && npm run typecheck -w @vault/web",
+    "dev": "npm run build:shared && concurrently -k -n api,web -c cyan,magenta \"npm run dev:api\" \"npm run dev:web\"",
+    "setup": "npm install && npm run infra:up && npm run build:shared",
+    "catalog:build": "node tools/build-catalog.mjs",
+    "test": "npm run build:shared && npm run test -w @vault/shared && (cd apps/api && ./gradlew test)",
+    "smoke": "./scripts/smoke.sh",
+    "typecheck": "npm run build:shared && npm run typecheck -w @vault/web",
     "lint": "npm run lint -w @vault/web"
   },
   "devDependencies": {

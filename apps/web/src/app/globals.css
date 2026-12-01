@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink-950: #07090c;
+  --color-ink-900: #0b0e13;
+  --color-ink-850: #10141a;
+  --color-ink-800: #151a21;
+  --color-ink-750: #1a2029;
+  --color-ink-700: #212833;
+  --color-ink-600: #2c3541;
+  --color-ink-500: #3d4856;
+  --color-ink-400: #687484;
+  --color-ink-300: #98a3b1;
+  --color-ink-200: #c8d0d9;
+  --color-ink-100: #eef2f6;
+
+  --color-lime: #c6f432;
+  --color-lime-dim: #9fc523;
+  --color-brass: #e4ae39;
+  --color-danger: #ff5a5f;
+  --color-ok: #3ddc97;
+
+  --font-display: var(--font-unbounded), ui-sans-serif, system-ui;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-ticker: ticker-in 0.4s ease-out both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ticker-in {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: none; }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(1200px 500px at 85% -10%, rgb(198 244 50 / 0.06), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgb(80 120 255 / 0.06), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink-950);
+}
+
+/* Subtle machined-metal surface used by panels */
+.panel {
+  background: linear-gradient(180deg, var(--color-ink-850), var(--color-ink-900));
+  border: 1px solid var(--color-ink-700);
+  border-radius: 14px;
+}
+
+.hairline {
+  border-color: var(--color-ink-700);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

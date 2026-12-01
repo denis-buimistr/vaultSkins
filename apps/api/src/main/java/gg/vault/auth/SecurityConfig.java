@@ -54,7 +54,7 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/prometheus").permitAll() // restrict at network level in production
                         .requestMatchers("/ws/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/cases/**", "/api/items/**", "/api/stats/**", "/api/live/**", "/api/fairness/verify").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/cases/**", "/api/items/**", "/api/stats/**", "/api/live/**", "/api/fairness/verify", "/api/games/config").permitAll()
                         .requestMatchers("/api/payments/webhooks/**").permitAll()
                         .requestMatchers("/api/admin/**").hasAnyRole("ADMIN", "SUPPORT")
                         .requestMatchers("/api/**").authenticated()
