@@ -45,6 +45,11 @@ public class GameCase {
 
     private String badge;
 
+    /** JSON: {"emblem","primary","secondary","pattern"} — procedural cover art. */
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb")
+    private String theme;
+
     @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
     @Column(nullable = false)
     private Status status = Status.ACTIVE;

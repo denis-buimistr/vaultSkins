@@ -10,11 +10,12 @@
     "signOut": "Sign out",
     "devLogin": "Dev login",
     "devAdmin": "Dev admin",
-    "fairnessShort": "Fair"
+    "fairnessShort": "Fair",
+    "inventory": "Inventory"
   },
   "home": {
     "title": "Every odd on the table.",
-    "subtitle": "CS2 cases with published odds, live RTP and a provably fair roll you can verify yourself.",
+    "subtitle": "Over a hundred themed CS2 cases, upgrades and instant withdrawals to Steam.",
     "openings": "Cases opened",
     "upgrades": "Upgrades",
     "players": "Players",
@@ -23,32 +24,34 @@
       "featured": "Featured",
       "budget": "Budget",
       "premium": "Premium",
-      "official": "Official CS2 cases"
+      "official": "Official CS2 cases",
+      "elite": "Elite"
     },
     "rtp": "RTP",
     "items": "{count} items",
     "titleA": "Open cases.",
-    "titleB": "See every odd.",
+    "titleB": "Win legendary skins.",
     "cta": "Open a case",
-    "how": "How fairness works",
+    "how": "Upgrade",
     "all": "All",
     "search": "Search cases…",
     "sort": {
       "popular": "Popular",
       "priceAsc": "Cheapest",
-      "priceDesc": "Priciest",
-      "rtp": "Best RTP"
+      "priceDesc": "Priciest"
     },
     "spotlight": "Case of the day",
     "features": {
-      "oddsT": "Open odds",
-      "oddsD": "Every skin shows its exact chance and ticket range. Odds are versioned — changes are public.",
-      "fairT": "Provably fair",
-      "fairD": "Results come from a seed we commit to before you play. Verify any roll in your browser.",
+      "oddsT": "Huge collection",
+      "oddsD": "Over a hundred themed cases from pocket change to elite — new ones added regularly.",
       "sellT": "Instant sell or withdraw",
-      "sellD": "Sell drops back at market price or withdraw to Steam via a marketplace — no bots."
+      "sellD": "Sell drops back at market price or withdraw them to your Steam account.",
+      "fastT": "Fast deposits",
+      "fastD": "Top up with card or crypto in a couple of clicks and start opening right away."
     },
-    "empty": "No cases match"
+    "empty": "No cases match",
+    "badgeCases": "{count} cases",
+    "sectionPrice": "from {price}"
   },
   "case": {
     "back": "All cases",
@@ -78,7 +81,9 @@
     "chanceOfTier": "{pct} total",
     "won": "You won",
     "sound": "Sound",
-    "contentsCount": "{count} skins"
+    "contentsCount": "{count} skins",
+    "items": "Skins",
+    "topDrop": "Top drop"
   },
   "upgrade": {
     "title": "Upgrade",
@@ -226,7 +231,15 @@
     "terms": "Terms",
     "privacy": "Privacy",
     "responsible": "Responsible gaming",
-    "fairness": "Provably fair"
+    "fairness": "Provably fair",
+    "stats": "Live stats",
+    "online": "Online now",
+    "opened": "Cases opened",
+    "players": "Players",
+    "payments": "Payment methods",
+    "community": "Community",
+    "navigation": "Navigation",
+    "info": "Information"
   },
   "errors": {
     "INSUFFICIENT_FUNDS": "Not enough balance",

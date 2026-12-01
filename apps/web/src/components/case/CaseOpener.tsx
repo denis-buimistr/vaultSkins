@@ -69,9 +69,6 @@ function WinCard({ r, sold, onSell, locale, sellLabel, soldLabel, big }: { r: Op
           </Button>
         )}
       </div>
-      <div className="mt-2 text-center font-mono text-[9px] text-ink-500">
-        roll {r.roll.toFixed(6)} · nonce {r.nonce}
-      </div>
     </div>
   );
 }

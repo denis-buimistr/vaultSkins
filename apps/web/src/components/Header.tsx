@@ -1,7 +1,7 @@
 'use client';
 
 import clsx from 'clsx';
-import { ArrowUpRight, Boxes, LogOut, Plus, Shield, ShieldCheck, User } from 'lucide-react';
+import { ArrowUpRight, Backpack, Boxes, LogOut, Plus, Shield, User } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
@@ -133,7 +133,7 @@ function UserMenu() {
 
 function isActive(pathname: string, href: string) {
   if (href === '/') return pathname === '/' || pathname.startsWith('/case');
-  return pathname.startsWith(href);
+  return pathname.startsWith(href.split('?')[0]);
 }
 
 export function Header() {
@@ -144,7 +144,6 @@ export function Header() {
   const nav = [
     { href: '/', label: t('cases') },
     { href: '/upgrade', label: t('upgrade') },
-    { href: '/fairness', label: t('fairness') },
   ];
 
   return (
@@ -234,7 +233,7 @@ export function MobileNav() {
             <Plus className="size-6" strokeWidth={3} />
           </button>
         </div>
-        {item('/fairness', t('fairnessShort'), ShieldCheck)}
+        {item('/profile?tab=inventory', t('inventory'), Backpack)}
         {me && me.role !== 'user' && pathname.startsWith('/admin') ? item('/admin', t('admin'), Shield) : item('/profile', t('profile'), User)}
       </div>
     </nav>

@@ -1,22 +1,23 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink-950: #05070a;
-  --color-ink-900: #090c11;
-  --color-ink-850: #0e1218;
-  --color-ink-800: #131821;
-  --color-ink-750: #192029;
-  --color-ink-700: #212a35;
-  --color-ink-600: #2d3744;
-  --color-ink-500: #3f4b5a;
-  --color-ink-400: #6b7787;
-  --color-ink-300: #9aa6b4;
-  --color-ink-200: #c9d2dc;
-  --color-ink-100: #f1f4f8;
+  --color-ink-950: #071530;
+  --color-ink-900: #0a1b3c;
+  --color-ink-850: #0e2147;
+  --color-ink-800: #122852;
+  --color-ink-750: #17305f;
+  --color-ink-700: #1e3a6e;
+  --color-ink-600: #2a4882;
+  --color-ink-500: #3e5c99;
+  --color-ink-400: #7389b8;
+  --color-ink-300: #a3b4d8;
+  --color-ink-200: #cfd9ee;
+  --color-ink-100: #f3f6fd;
 
   --color-lime: #c8ff3d;
   --color-lime-dim: #9fcf22;
-  --color-violet: #8b5cff;
+  --color-violet: #6d7cff;
+  --color-azure: #2f8cff;
   --color-cyan: #3de0ff;
   --color-brass: #f2b544;
   --color-danger: #ff5a6a;
@@ -85,10 +86,10 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(900px 600px at 85% -5%, rgb(139 92 255 / 0.14), transparent 60%),
-    radial-gradient(800px 500px at 5% 0%, rgb(200 255 61 / 0.07), transparent 60%),
-    radial-gradient(1000px 700px at 50% 120%, rgb(61 224 255 / 0.06), transparent 60%),
-    var(--color-ink-950);
+    radial-gradient(1100px 650px at 80% -10%, rgb(47 140 255 / 0.22), transparent 60%),
+    radial-gradient(900px 600px at 0% 10%, rgb(109 124 255 / 0.14), transparent 60%),
+    radial-gradient(1200px 800px at 50% 120%, rgb(61 224 255 / 0.10), transparent 60%),
+    linear-gradient(180deg, #0a1d42 0%, var(--color-ink-950) 60%);
 }
 .ambient::after {
   content: '';
@@ -113,18 +114,18 @@ body {
 
 /* Surfaces */
 .panel {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01));
-  border: 1px solid rgb(255 255 255 / 0.07);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.02));
+  border: 1px solid rgb(255 255 255 / 0.09);
   border-radius: 20px;
   backdrop-filter: blur(14px);
 }
 .glass {
-  background: rgb(14 18 24 / 0.72);
+  background: rgb(10 27 60 / 0.78);
   border: 1px solid rgb(255 255 255 / 0.07);
   backdrop-filter: blur(18px) saturate(140%);
 }
 .hairline {
-  border-color: rgb(255 255 255 / 0.07);
+  border-color: rgb(255 255 255 / 0.09);
 }
 .text-gradient {
   background: linear-gradient(100deg, var(--color-lime) 0%, #e8ffb0 40%, var(--color-cyan) 100%);

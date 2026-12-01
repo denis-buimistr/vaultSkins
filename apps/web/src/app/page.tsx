@@ -1,6 +1,8 @@
-import { ArrowRight, Boxes, Gauge, ShieldCheck, Users, Zap } from 'lucide-react';
+import { ArrowRight, Boxes, CreditCard, Gauge, Library, Users, Zap } from 'lucide-react';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { CaseArt } from '@/components/CaseArt';
+import { parseTheme } from '@/lib/theme';
 import { CaseBrowser } from '@/components/home/CaseBrowser';
 import { compact, money } from '@/lib/format';
 import { serverGet } from '@/lib/server-api';
@@ -14,7 +16,7 @@ export default async function Home() {
     getTranslations('home'),
   ]);
   const list = cases ?? [];
-  const spotlight = list.find((c) => c.slug === 'knife-hunt') ?? list.find((c) => c.category === 'premium') ?? list[0];
+  const spotlight = list.find((c) => c.slug === 'dragon-hoard') ?? list.find((c) => c.category === 'premium') ?? list[0];
 
   const statItems = stats
     ? [
@@ -35,7 +37,7 @@ export default async function Home() {
         <div className="relative grid items-center gap-8 px-5 py-8 sm:px-10 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:py-16">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3 py-1 font-mono text-[11px] text-lime">
-              <ShieldCheck className="size-3.5" /> Provably fair · RTP {list.length ? `${Math.round(Math.min(...list.map((c) => c.rtp)) * 100)}–${Math.round(Math.max(...list.map((c) => c.rtp)) * 100)}%` : ''}
+              <Boxes className="size-3.5" /> {t('badgeCases', { count: list.length })}
             </div>
             <h1 className="font-display text-[34px] leading-[1.05] font-bold tracking-tight sm:text-6xl">
               {t('titleA')}
@@ -50,7 +52,7 @@ export default async function Home() {
               >
                 {t('cta')} <ArrowRight className="size-4" />
               </a>
-              <Link href="/fairness" className="inline-flex h-12 items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-5 text-sm font-medium text-ink-200 transition hover:bg-white/[0.08]">
+              <Link href="/upgrade" className="inline-flex h-12 items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-5 text-sm font-medium text-ink-200 transition hover:bg-white/[0.08]">
                 {t('how')}
               </Link>
             </div>
@@ -65,8 +67,12 @@ export default async function Home() {
               {[0, 60, 120, 180, 240, 300].map((r) => (
                 <span key={r} className="absolute top-1/2 left-1/2 h-1 w-3 rounded-full bg-lime/60" style={{ transform: `rotate(${r}deg) translateX(min(46vw, 200px))` }} />
               ))}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={spotlight.imageUrl} alt={spotlight.name} className="animate-float relative w-[58%] object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.7)]" />
+              {parseTheme(spotlight.theme) ? (
+                <CaseArt theme={parseTheme(spotlight.theme)!} itemImage={spotlight.imageUrl} className="animate-float relative w-[78%]" />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={spotlight.imageUrl} alt={spotlight.name} className="animate-float relative w-[58%] object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.7)]" />
+              )}
               <div className="glass absolute bottom-[6%] left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-2xl px-4 py-2.5 whitespace-nowrap shadow-2xl">
                 <div>
                   <div className="font-mono text-[10px] tracking-widest text-ink-400 uppercase">{t('spotlight')}</div>
@@ -102,9 +108,9 @@ export default async function Home() {
 
       <section className="grid gap-3 sm:grid-cols-3">
         {[
-          { icon: Gauge, title: t('features.oddsT'), text: t('features.oddsD') },
-          { icon: ShieldCheck, title: t('features.fairT'), text: t('features.fairD') },
+          { icon: Library, title: t('features.oddsT'), text: t('features.oddsD') },
           { icon: Zap, title: t('features.sellT'), text: t('features.sellD') },
+          { icon: CreditCard, title: t('features.fastT'), text: t('features.fastD') },
         ].map((f) => (
           <div key={f.title} className="panel relative overflow-hidden p-6">
             <div className="pointer-events-none absolute -top-10 -right-10 size-32 rounded-full bg-lime/10 blur-2xl" />

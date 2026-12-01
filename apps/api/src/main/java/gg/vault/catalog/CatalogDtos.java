@@ -39,7 +39,8 @@ public final class CatalogDtos {
     }
 
     public record CaseSummaryDto(
-            UUID id, String slug, String name, String category, String imageUrl, int priceCents, double rtp, int itemCount, String badge, String status) {}
+            UUID id, String slug, String name, String category, String imageUrl, int priceCents, double rtp, int itemCount, String badge, String status,
+            String theme, int topItemPriceCents) {}
 
     public record CaseItemDto(ItemDto item, int weight, double oddsPercent, long ticketFrom, long ticketTo) {}
 
@@ -51,6 +52,7 @@ public final class CatalogDtos {
             String category,
             String imageUrl,
             String badge,
+            String theme,
             int priceCents,
             double rtp,
             double rtpAtPublish,

@@ -164,7 +164,6 @@ export default function UpgradePage() {
             <Button size="lg" className="w-full" disabled={!valid || spinning} loading={busy} onClick={roll}>
               {spinning ? t('rolling') : t('roll')}
             </Button>
-            <p className="text-center font-mono text-[10px] text-ink-500">{t('houseEdge', { edge: Math.round(edge * 100) })}</p>
           </div>
         </div>
       </section>

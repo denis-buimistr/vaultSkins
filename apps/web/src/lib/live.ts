@@ -4,7 +4,13 @@ import { Client } from '@stomp/stompjs';
 import { useEffect, useState } from 'react';
 import type { LiveDrop } from './types';
 
-const WS_URL = process.env.NEXT_PUBLIC_WS_URL ?? 'ws://localhost:8080/ws';
+/** Explicit env wins; on localhost:3000 talk to the API directly; elsewhere (shared tunnel) use same-origin /ws. */
+function wsUrl(): string {
+  if (process.env.NEXT_PUBLIC_WS_URL) return process.env.NEXT_PUBLIC_WS_URL;
+  const { protocol, host, port } = window.location;
+  if (port === '3000') return 'ws://localhost:8080/ws';
+  return `${protocol === 'https:' ? 'wss' : 'ws'}://${host}/ws`;
+}
 
 /** Subscribes to the public STOMP drop feed; seeds with the latest drops from REST. */
 export function useLiveDrops(limit = 24): LiveDrop[] {
@@ -20,7 +26,7 @@ export function useLiveDrops(limit = 24): LiveDrop[] {
       .catch(() => undefined);
 
     const client = new Client({
-      brokerURL: WS_URL,
+      brokerURL: wsUrl(),
       reconnectDelay: 4000,
       heartbeatIncoming: 10000,
       heartbeatOutgoing: 10000,

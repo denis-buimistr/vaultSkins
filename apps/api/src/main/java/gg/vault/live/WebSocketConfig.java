@@ -28,7 +28,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        registry.addEndpoint("/ws").setAllowedOrigins(props.corsOriginList().toArray(String[]::new));
+        // read-only public feed; patterns allow e.g. https://*.trycloudflare.com for shared dev links
+        registry.addEndpoint("/ws").setAllowedOriginPatterns(props.corsOriginList().toArray(String[]::new));
     }
 
     @Override

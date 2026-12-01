@@ -7,9 +7,9 @@ import { useMemo, useState } from 'react';
 import { CaseCard } from '@/components/CaseCard';
 import type { CaseSummary } from '@/lib/types';
 
-const CATEGORIES = ['all', 'featured', 'budget', 'premium', 'official'] as const;
+const CATEGORIES = ['all', 'budget', 'featured', 'premium', 'elite', 'official'] as const;
 type Category = (typeof CATEGORIES)[number];
-type Sort = 'popular' | 'priceAsc' | 'priceDesc' | 'rtp';
+type Sort = 'popular' | 'priceAsc' | 'priceDesc';
 
 /** Sticky category chips + search + sort over the full case list. */
 export function CaseBrowser({ cases }: { cases: CaseSummary[] }) {
@@ -24,13 +24,12 @@ export function CaseBrowser({ cases }: { cases: CaseSummary[] }) {
     const list = cases.filter((c) => (cat === 'all' || c.category === cat) && (!query || c.name.toLowerCase().includes(query)));
     if (sort === 'priceAsc') return [...list].sort((a, b) => a.priceCents - b.priceCents);
     if (sort === 'priceDesc') return [...list].sort((a, b) => b.priceCents - a.priceCents);
-    if (sort === 'rtp') return [...list].sort((a, b) => b.rtp - a.rtp);
-    return list;
+    return [...list].sort((a, b) => a.priceCents - b.priceCents);
   }, [cases, cat, sort, q]);
 
   const grouped = cat === 'all' && sort === 'popular' && !q;
   const groups = grouped
-    ? (['featured', 'budget', 'premium', 'official'] as const).map((g) => ({ g, list: filtered.filter((c) => c.category === g) })).filter((x) => x.list.length)
+    ? (['budget', 'featured', 'premium', 'elite', 'official'] as const).map((g) => ({ g, list: filtered.filter((c) => c.category === g) })).filter((x) => x.list.length)
     : [{ g: null, list: filtered }];
 
   return (
@@ -66,7 +65,7 @@ export function CaseBrowser({ cases }: { cases: CaseSummary[] }) {
               onChange={(e) => setSort(e.target.value as Sort)}
               className="h-10 rounded-2xl border hairline bg-ink-900 px-3 text-sm text-ink-200 focus:outline-none"
             >
-              {(['popular', 'priceAsc', 'priceDesc', 'rtp'] as const).map((s) => (
+              {(['popular', 'priceAsc', 'priceDesc'] as const).map((s) => (
                 <option key={s} value={s}>
                   {t(`sort.${s}`)}
                 </option>
@@ -79,15 +78,18 @@ export function CaseBrowser({ cases }: { cases: CaseSummary[] }) {
       {groups.map(({ g, list }) => (
         <section key={g ?? 'all'} className="space-y-4">
           {g && (
-            <div className="flex items-center gap-3">
-              <h2 className="font-display text-lg font-semibold tracking-wide sm:text-xl">{t(`categories.${g}`)}</h2>
-              <span className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
-              <span className="font-mono text-xs text-ink-500">{list.length}</span>
+            <div className="flex items-center gap-4">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/15" />
+              <div className="text-center">
+                <h2 className="font-display text-lg font-semibold tracking-wide sm:text-xl">{t(`categories.${g}`)}</h2>
+                <div className="mx-auto mt-1.5 h-0.5 w-16 rounded-full bg-lime shadow-[0_0_10px_var(--color-lime)]" />
+              </div>
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-white/15" />
             </div>
           )}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
             {list.map((c) => (
-              <CaseCard key={c.id} c={c} locale={locale} rtpLabel="RTP" itemsLabel={t('items', { count: c.itemCount })} />
+              <CaseCard key={c.id} c={c} locale={locale} />
             ))}
           </div>
         </section>

@@ -46,6 +46,8 @@ export interface CaseSummary {
   itemCount: number;
   badge: string | null;
   status: string;
+  theme: string | null;
+  topItemPriceCents: number;
 }
 
 export interface CaseItem {
@@ -64,6 +66,7 @@ export interface CaseDetail {
   category: string;
   imageUrl: string;
   badge: string | null;
+  theme: string | null;
   priceCents: number;
   rtp: number;
   rtpAtPublish: number;

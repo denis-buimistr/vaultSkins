@@ -13,11 +13,11 @@ const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-inter' }
 const mono = JetBrains_Mono({ subsets: ['latin', 'cyrillic'], variable: '--font-jetbrains', weight: ['400', '600', '700'] });
 
 export const metadata: Metadata = {
-  title: { default: 'Vault — CS2 cases with open odds', template: '%s · Vault' },
-  description: 'Open CS2 cases with published odds, live RTP and provably fair results you can verify yourself.',
+  title: { default: 'Vault — CS2 cases', template: '%s · Vault' },
+  description: 'Over a hundred themed CS2 cases, upgrades and instant withdrawals to Steam.',
 };
 
-export const viewport: Viewport = { themeColor: '#05070a', viewportFit: 'cover' };
+export const viewport: Viewport = { themeColor: '#071530', viewportFit: 'cover' };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();

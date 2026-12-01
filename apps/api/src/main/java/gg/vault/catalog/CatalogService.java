@@ -72,7 +72,9 @@ public class CatalogService {
             if (v == null) continue;
             List<CaseVersionItem> entries = entriesByVersion.getOrDefault(v.getId(), List.of());
             double rtp = Economy.rtp(weighted(entries, itemById), v.getPriceCents());
-            out.add(new CaseSummaryDto(c.getId(), c.getSlug(), c.getName(), c.getCategory(), c.getImageUrl(), v.getPriceCents(), round4(rtp), entries.size(), c.getBadge(), c.getStatus().name()));
+            int top = entries.stream().map(e -> itemById.get(e.getItemId())).filter(java.util.Objects::nonNull).mapToInt(Item::getPriceCents).max().orElse(0);
+            out.add(new CaseSummaryDto(c.getId(), c.getSlug(), c.getName(), c.getCategory(), c.getImageUrl(), v.getPriceCents(), round4(rtp), entries.size(), c.getBadge(), c.getStatus().name(),
+                    c.getTheme(), top));
         }
         return out;
     }
@@ -103,7 +105,7 @@ public class CatalogService {
         }
         var w = weighted(entries, itemById);
         double ev = Economy.expectedValue(w);
-        return new CaseDetailDto(c.getId(), c.getSlug(), c.getName(), c.getDescription(), c.getCategory(), c.getImageUrl(), c.getBadge(),
+        return new CaseDetailDto(c.getId(), c.getSlug(), c.getName(), c.getDescription(), c.getCategory(), c.getImageUrl(), c.getBadge(), c.getTheme(),
                 v.getPriceCents(), round4(ev / v.getPriceCents()), v.getRtpAtPublish(), Math.round(ev * 100) / 100.0,
                 v.getId(), v.getVersion(), v.getTotalWeight(), v.getPublishedAt(), dtoItems);
     }

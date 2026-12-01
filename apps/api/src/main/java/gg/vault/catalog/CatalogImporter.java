@@ -37,13 +37,13 @@ public class CatalogImporter {
 
     record SnapshotItem(String marketHashName, String name, String weapon, String skin, String wear, boolean statTrak, String rarity, String imageUrl, int priceCents) {}
 
-    record SnapshotCase(String slug, String name, String kind, String category, String imageUrl, String firstSaleDate, String description, List<Entry> entries) {}
+    record SnapshotCase(String slug, String name, String kind, String category, String imageUrl, String firstSaleDate, String description, Map<String, Object> theme, List<Entry> entries) {}
 
     record Entry(String marketHashName, String tier) {}
 
+    /** Adds cases and items from the snapshot that are not in the database yet; existing ones are never modified (except a missing theme). */
     @EventListener(ApplicationReadyEvent.class)
-    public void importIfEmpty() {
-        if (cases.count() > 0) return;
+    public void importMissing() {
         File file = new File(props.catalog().snapshotPath());
         if (!file.exists()) {
             log.warn("Catalog snapshot not found at {} — skipping import", file.getAbsolutePath());
@@ -52,7 +52,7 @@ public class CatalogImporter {
         try {
             Snapshot snap = json.readValue(file, Snapshot.class);
             tx.executeWithoutResult(s -> importSnapshot(snap));
-            log.info("Imported catalog: {} items, {} cases", snap.items().size(), snap.cases().size());
+            log.info("Catalog snapshot synced ({} items, {} cases in snapshot)", snap.items().size(), snap.cases().size());
         } catch (Exception e) {
             log.error("Catalog import failed — the API keeps running with an empty catalog", e);
         }
@@ -60,8 +60,10 @@ public class CatalogImporter {
 
     void importSnapshot(Snapshot snap) {
         Map<String, Item> byName = new HashMap<>();
+        for (Item existing : items.findAll()) byName.put(existing.getMarketHashName(), existing);
         List<Item> toSave = new ArrayList<>();
         for (SnapshotItem si : snap.items()) {
+            if (byName.containsKey(si.marketHashName())) continue;
             Item i = new Item();
             i.setMarketHashName(si.marketHashName());
             i.setName(si.name());
@@ -77,9 +79,17 @@ public class CatalogImporter {
         for (Item saved : items.saveAll(toSave)) byName.put(saved.getMarketHashName(), saved);
         items.flush();
 
-        int sort = 0;
+        Map<String, GameCase> existingCases = new HashMap<>();
+        for (GameCase gc : cases.findAll()) existingCases.put(gc.getSlug(), gc);
+        int sort = existingCases.values().stream().mapToInt(GameCase::getSortOrder).max().orElse(-1) + 1;
+        int added = 0;
         LocalDate newCutoff = LocalDate.now().minusMonths(18);
         for (SnapshotCase sc : snap.cases()) {
+            GameCase existing = existingCases.get(sc.slug());
+            if (existing != null) {
+                if (existing.getTheme() == null && sc.theme() != null) existing.setTheme(json.writeValueAsString(sc.theme()));
+                continue;
+            }
             List<Item> caseItems = new ArrayList<>();
             List<String> tiers = new ArrayList<>();
             for (Entry e : sc.entries()) {
@@ -109,6 +119,7 @@ public class CatalogImporter {
             String badge = null;
             if (sc.firstSaleDate() != null && LocalDate.parse(sc.firstSaleDate().replace('/', '-'), java.time.format.DateTimeFormatter.ofPattern("yyyy-M-d")).isAfter(newCutoff)) badge = "NEW";
             if (!official && "premium".equals(sc.category())) badge = "HOT";
+            if (!official && "elite".equals(sc.category())) badge = "ELITE";
 
             GameCase gc = new GameCase();
             gc.setSlug(sc.slug());
@@ -117,11 +128,14 @@ public class CatalogImporter {
             gc.setCategory(sc.category());
             gc.setImageUrl(sc.imageUrl());
             gc.setBadge(badge);
+            gc.setTheme(sc.theme() == null ? null : json.writeValueAsString(sc.theme()));
             gc.setStatus(GameCase.Status.ACTIVE);
             gc.setSortOrder(sort++);
             cases.saveAndFlush(gc);
             catalog.publishVersion(gc.getId(), new CatalogService.NewVersion(price, entries, "Imported from catalog snapshot"), null);
+            added++;
         }
+        if (added > 0) log.info("Imported {} new cases", added);
     }
 
     /** Tier probability split equally among skins of the tier, then by wear share among present wears. */

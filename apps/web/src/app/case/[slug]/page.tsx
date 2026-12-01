@@ -1,12 +1,14 @@
-import { ArrowLeft, ShieldCheck } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { RARITIES } from '@vault/shared';
+import { CaseArt } from '@/components/CaseArt';
+import { parseTheme } from '@/lib/theme';
 import { CaseOpener } from '@/components/case/CaseOpener';
 import { ItemCard } from '@/components/ItemCard';
-import { money, oddsLabel, percent } from '@/lib/format';
+import { money, oddsLabel } from '@/lib/format';
 import { serverGet } from '@/lib/server-api';
 import type { CaseDetail, CaseItem } from '@/lib/types';
 
@@ -15,7 +17,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const c = await serverGet<CaseDetail>(`/cases/${slug}`, 60);
-  return c ? { title: c.name, description: `${c.name}: ${c.items.length} skins, RTP ${(c.rtp * 100).toFixed(1)}%, provably fair.` } : {};
+  return c ? { title: c.name, description: `${c.name}: ${c.items.length} CS2 skins, from ${(c.priceCents / 100).toFixed(2)} USD.` } : {};
 }
 
 function groupByRarity(items: CaseItem[]) {
@@ -57,17 +59,21 @@ export default async function CasePage({ params }: Props) {
             <div className="animate-spin-slow absolute inset-0 rounded-full border border-dashed border-white/15" />
             <div className="animate-spin-slower absolute inset-6 rounded-full border border-lime/25" />
             <div className="absolute inset-12 rounded-full bg-gradient-to-b from-violet/30 to-lime/10 blur-2xl" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={c.imageUrl} alt={c.name} className="animate-float relative max-h-[62%] max-w-[78%] object-contain drop-shadow-[0_28px_36px_rgba(0,0,0,0.75)]" />
+            {parseTheme(c.theme) ? (
+              <CaseArt theme={parseTheme(c.theme)!} itemImage={c.imageUrl} className="animate-float relative w-[92%]" />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={c.imageUrl} alt={c.name} className="animate-float relative max-h-[62%] max-w-[78%] object-contain drop-shadow-[0_28px_36px_rgba(0,0,0,0.75)]" />
+            )}
           </div>
 
           <dl className="order-3 grid grid-cols-3 gap-2 lg:grid-cols-1 lg:justify-items-end lg:gap-3">
             {[
               { k: t('price'), v: money(c.priceCents, locale), accent: true },
-              { k: 'RTP', v: percent(c.rtp, 1), hint: t('rtpHint') },
-              { k: t('ev'), v: money(Math.round(c.expectedValueCents), locale) },
+              { k: t('items'), v: String(c.items.length) },
+              { k: t('topDrop'), v: money(Math.max(...c.items.map((i) => i.item.priceCents)), locale) },
             ].map((s) => (
-              <div key={s.k} title={s.hint} className="rounded-2xl border hairline bg-white/[0.03] px-3 py-2.5 text-center lg:min-w-44 lg:text-right">
+              <div key={s.k} className="rounded-2xl border hairline bg-white/[0.03] px-3 py-2.5 text-center lg:min-w-44 lg:text-right">
                 <dt className="text-[10px] tracking-widest text-ink-400 uppercase">{s.k}</dt>
                 <dd className={`font-mono text-lg font-bold tabular sm:text-xl ${s.accent ? 'text-lime' : ''}`}>{s.v}</dd>
               </div>
@@ -79,14 +85,6 @@ export default async function CasePage({ params }: Props) {
           <CaseOpener detail={c} />
         </div>
 
-        <div className="relative flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t hairline px-5 py-3 text-[11px] text-ink-400">
-          <span className="flex items-center gap-1.5">
-            <ShieldCheck className="size-3.5 text-lime" /> {t('rtpHint')}
-          </span>
-          <Link href="/fairness" className="text-lime/80 hover:text-lime">
-            {t('verify')} →
-          </Link>
-        </div>
       </section>
 
       {top.length > 0 && (
@@ -126,11 +124,6 @@ export default async function CasePage({ params }: Props) {
                   item={ci.item}
                   locale={locale}
                   topRight={<span className="rounded-md bg-black/40 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink-100">{oddsLabel(ci.oddsPercent)}</span>}
-                  footer={
-                    <div className="font-mono text-[9px] text-ink-500 tabular" title={t('tickets')}>
-                      #{ci.ticketFrom.toLocaleString()}–{ci.ticketTo.toLocaleString()}
-                    </div>
-                  }
                 />
               ))}
             </div>
