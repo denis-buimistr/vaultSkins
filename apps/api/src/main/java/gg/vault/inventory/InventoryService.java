@@ -23,6 +23,8 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class InventoryService {
 
+    private static final Instant FAR_FUTURE = Instant.parse("9999-12-31T00:00:00Z");
+
     private final InventoryRepository repo;
     private final CatalogService catalog;
     private final LedgerService ledger;
@@ -70,7 +72,8 @@ public class InventoryService {
     @Transactional(readOnly = true)
     public InventoryPage page(UUID userId, InventoryItem.Status status, Instant before) {
         int limit = 48;
-        List<InventoryItem> rows = repo.page(userId, status, before, Limit.of(limit + 1));
+        Instant b = before == null ? FAR_FUTURE : before;
+        List<InventoryItem> rows = status == null ? repo.pageAll(userId, b, Limit.of(limit + 1)) : repo.pageByStatus(userId, status, b, Limit.of(limit + 1));
         List<InventoryItem> pageRows = rows.stream().limit(limit).toList();
         Map<UUID, Item> items = catalog.itemsByIds(pageRows.stream().map(InventoryItem::getItemId).toList());
         List<InventoryItemDto> dto = pageRows.stream().map(i -> toDto(i, items.get(i.getItemId()))).toList();
@@ -81,7 +84,7 @@ public class InventoryService {
 
     @Transactional(readOnly = true)
     public long ownedValue(UUID userId) {
-        List<InventoryItem> owned = repo.page(userId, InventoryItem.Status.OWNED, null, Limit.of(5000));
+        List<InventoryItem> owned = repo.pageByStatus(userId, InventoryItem.Status.OWNED, FAR_FUTURE, Limit.of(5000));
         Map<UUID, Item> items = catalog.itemsByIds(owned.stream().map(InventoryItem::getItemId).toList());
         return owned.stream().mapToLong(i -> items.get(i.getItemId()).getPriceCents()).sum();
     }

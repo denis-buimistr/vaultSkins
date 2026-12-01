@@ -13,6 +13,6 @@ interface ItemRepository extends JpaRepository<Item, UUID> {
 
     List<Item> findByMarketHashNameIn(Collection<String> names);
 
-    @Query("select i from Item i where (:q is null or lower(i.name) like lower(concat('%', :q, '%'))) and i.priceCents between :min and :max order by i.priceCents asc")
+    @Query("select i from Item i where (:q = '' or lower(i.name) like lower(concat('%', :q, '%'))) and i.priceCents between :min and :max order by i.priceCents asc")
     List<Item> search(String q, int min, int max, Limit limit);
 }

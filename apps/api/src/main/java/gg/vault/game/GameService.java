@@ -33,6 +33,8 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class GameService {
 
+    private static final Instant FAR_FUTURE = Instant.parse("9999-12-31T00:00:00Z");
+
     private final UserService users;
     private final CatalogService catalog;
     private final FairnessService fairness;
@@ -155,7 +157,7 @@ public class GameService {
     @Transactional(readOnly = true)
     public HistoryPage<OpeningHistoryDto> openingHistory(UUID userId, Instant before) {
         int limit = 30;
-        List<Opening> rows = openings.page(userId, before, Limit.of(limit + 1));
+        List<Opening> rows = openings.page(userId, before == null ? FAR_FUTURE : before, Limit.of(limit + 1));
         List<Opening> page = rows.stream().limit(limit).toList();
         Map<UUID, Item> items = catalog.itemsByIds(page.stream().map(Opening::getItemId).toList());
         Map<UUID, String> slugs = new java.util.HashMap<>();
@@ -168,7 +170,7 @@ public class GameService {
     @Transactional(readOnly = true)
     public HistoryPage<UpgradeHistoryDto> upgradeHistory(UUID userId, Instant before) {
         int limit = 30;
-        List<Upgrade> rows = upgrades.page(userId, before, Limit.of(limit + 1));
+        List<Upgrade> rows = upgrades.page(userId, before == null ? FAR_FUTURE : before, Limit.of(limit + 1));
         List<Upgrade> page = rows.stream().limit(limit).toList();
         Map<UUID, Item> items = catalog.itemsByIds(page.stream().map(Upgrade::getTargetItemId).toList());
         return new HistoryPage<>(page.stream().map(u -> new UpgradeHistoryDto(u.getId(), u.isWin(), u.getChance(), u.getRoll(), u.getNonce(), u.getStakeCents(),

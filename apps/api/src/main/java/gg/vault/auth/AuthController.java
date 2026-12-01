@@ -102,8 +102,8 @@ public class AuthController {
         if (!props.allowDevLogin()) throw ApiException.notFound("Endpoint");
         boolean admin = body != null && "admin".equalsIgnoreCase(body.role());
         User user = admin
-                ? users.upsertDevUser("76561190000000001", "Dev Admin", AuthUser.Role.ADMIN, WebConfig.clientIp(req))
-                : users.upsertDevUser("76561190000000002", "Dev Player", AuthUser.Role.USER, WebConfig.clientIp(req));
+                ? users.upsertDevUser("76561198960265729", "Dev Admin", AuthUser.Role.ADMIN, WebConfig.clientIp(req))
+                : users.upsertDevUser("76561198960265730", "Dev Player", AuthUser.Role.USER, WebConfig.clientIp(req));
         signIn(user, req, res);
         return new SessionDto(true, users.me(user.getId()), true);
     }

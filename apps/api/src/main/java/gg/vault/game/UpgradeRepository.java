@@ -9,6 +9,6 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface UpgradeRepository extends JpaRepository<Upgrade, UUID> {
 
-    @Query("select u from Upgrade u where u.userId = :userId and (:before is null or u.createdAt < :before) order by u.createdAt desc")
+    @Query("select u from Upgrade u where u.userId = :userId and u.createdAt < :before order by u.createdAt desc")
     List<Upgrade> page(UUID userId, Instant before, Limit limit);
 }

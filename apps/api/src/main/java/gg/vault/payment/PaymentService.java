@@ -181,7 +181,8 @@ public class PaymentService {
 
     @Transactional(readOnly = true)
     public List<DepositDto> adminList(Deposit.Status status) {
-        return deposits.adminList(status, Limit.of(200)).stream().map(this::toDto).toList();
+        var rows = status == null ? deposits.findAllByOrderByCreatedAtDesc(Limit.of(200)) : deposits.findByStatusOrderByCreatedAtDesc(status, Limit.of(200));
+        return rows.stream().map(this::toDto).toList();
     }
 
     @Transactional(readOnly = true)

@@ -20,11 +20,11 @@ interface InventoryRepository extends JpaRepository<InventoryItem, UUID> {
     @Query("select i from InventoryItem i where i.userId = :userId and i.status = :status")
     List<InventoryItem> lockAllWithStatus(UUID userId, InventoryItem.Status status);
 
-    @Query("""
-            select i from InventoryItem i
-            where i.userId = :userId and (:status is null or i.status = :status) and (:before is null or i.createdAt < :before)
-            order by i.createdAt desc""")
-    List<InventoryItem> page(UUID userId, InventoryItem.Status status, Instant before, Limit limit);
+    @Query("select i from InventoryItem i where i.userId = :userId and i.status = :status and i.createdAt < :before order by i.createdAt desc")
+    List<InventoryItem> pageByStatus(UUID userId, InventoryItem.Status status, Instant before, Limit limit);
+
+    @Query("select i from InventoryItem i where i.userId = :userId and i.createdAt < :before order by i.createdAt desc")
+    List<InventoryItem> pageAll(UUID userId, Instant before, Limit limit);
 
     long countByUserIdAndStatus(UUID userId, InventoryItem.Status status);
 }

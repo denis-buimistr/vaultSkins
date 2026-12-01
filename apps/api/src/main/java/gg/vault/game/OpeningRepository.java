@@ -9,7 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface OpeningRepository extends JpaRepository<Opening, UUID> {
 
-    @Query("select o from Opening o where o.userId = :userId and (:before is null or o.createdAt < :before) order by o.createdAt desc")
+    @Query("select o from Opening o where o.userId = :userId and o.createdAt < :before order by o.createdAt desc")
     List<Opening> page(UUID userId, Instant before, Limit limit);
 
     @Query("select o from Opening o where o.itemPriceCents >= :minCents order by o.createdAt desc")

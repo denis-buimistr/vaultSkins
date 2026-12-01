@@ -32,6 +32,9 @@ spring:
         repository-type: indexed
   jackson:
     default-property-inclusion: always
+    deserialization:
+      # Jackson 3 defaults this to true; omitted JSON fields should map to 0/false for record primitives
+      fail-on-null-for-primitives: false
 
 server:
   port: ${PORT:8080}

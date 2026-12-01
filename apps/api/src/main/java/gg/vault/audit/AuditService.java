@@ -36,7 +36,8 @@ public class AuditService {
     @SuppressWarnings("unchecked")
     public AuditPage list(Long cursor, String entityType) {
         int limit = 50;
-        List<AuditLog> rows = repo.page(cursor, entityType, Limit.of(limit + 1));
+        long c = cursor == null ? Long.MAX_VALUE : cursor;
+        List<AuditLog> rows = entityType == null || entityType.isBlank() ? repo.page(c, Limit.of(limit + 1)) : repo.pageByType(c, entityType, Limit.of(limit + 1));
         List<AuditDto> items = rows.stream().limit(limit)
                 .map(a -> new AuditDto(a.getId(), a.getActorUserId(), a.getAction(), a.getEntityType(), a.getEntityId(),
                         a.getData() == null ? null : json.readValue(a.getData(), Map.class), a.getIp(), a.getCreatedAt()))

@@ -134,7 +134,7 @@ public class CatalogService {
 
     @Transactional(readOnly = true)
     public List<ItemDto> searchItems(String q, int minCents, int maxCents, int limit) {
-        String query = q == null || q.isBlank() ? null : q.trim();
+        String query = q == null ? "" : q.trim();
         return items.search(query, minCents, maxCents, Limit.of(Math.min(limit, 200))).stream().map(ItemDto::of).toList();
     }
 

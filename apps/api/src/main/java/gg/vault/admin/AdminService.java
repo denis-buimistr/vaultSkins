@@ -82,7 +82,7 @@ public class AdminService {
 
     @Transactional(readOnly = true)
     public UserPage users(String q, int page) {
-        var p = users.search(q == null || q.isBlank() ? null : q.trim(), PageRequest.of(Math.max(0, page), 50));
+        var p = users.search(q == null ? "" : q.trim(), PageRequest.of(Math.max(0, page), 50));
         return new UserPage(p.getContent().stream().map(this::row).toList(), p.getTotalElements(), page);
     }
 

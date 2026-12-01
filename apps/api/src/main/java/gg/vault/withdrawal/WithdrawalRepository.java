@@ -24,6 +24,7 @@ interface WithdrawalRepository extends JpaRepository<Withdrawal, UUID> {
 
     List<Withdrawal> findByUserIdOrderByCreatedAtDesc(UUID userId, Limit limit);
 
-    @Query("select w from Withdrawal w where (:status is null or w.status = :status) order by w.createdAt desc")
-    List<Withdrawal> adminList(Withdrawal.Status status, Limit limit);
+    List<Withdrawal> findAllByOrderByCreatedAtDesc(Limit limit);
+
+    List<Withdrawal> findByStatusOrderByCreatedAtDesc(Withdrawal.Status status, Limit limit);
 }

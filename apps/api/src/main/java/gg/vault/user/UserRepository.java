@@ -11,6 +11,6 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     Optional<User> findBySteamId(String steamId);
 
-    @Query("select u from User u where (:q is null or lower(u.nickname) like lower(concat('%', :q, '%')) or u.steamId = :q) order by u.createdAt desc")
+    @Query("select u from User u where (:q = '' or lower(u.nickname) like lower(concat('%', :q, '%')) or u.steamId = :q) order by u.createdAt desc")
     Page<User> search(String q, Pageable pageable);
 }

@@ -203,7 +203,7 @@ public class WithdrawalService {
 
     @Transactional(readOnly = true)
     public List<WithdrawalDto> adminList(Withdrawal.Status status) {
-        return toDtos(withdrawals.adminList(status, Limit.of(200)));
+        return toDtos(status == null ? withdrawals.findAllByOrderByCreatedAtDesc(Limit.of(200)) : withdrawals.findByStatusOrderByCreatedAtDesc(status, Limit.of(200)));
     }
 
     @Transactional(readOnly = true)

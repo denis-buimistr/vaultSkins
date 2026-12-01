@@ -21,6 +21,7 @@ interface DepositRepository extends JpaRepository<Deposit, UUID> {
     @Query("select coalesce(sum(d.amountCents), 0) from Deposit d where d.userId = :userId and d.status = gg.vault.payment.Deposit.Status.SUCCEEDED and d.completedAt > :since")
     long sumSucceededSince(UUID userId, Instant since);
 
-    @Query("select d from Deposit d where (:status is null or d.status = :status) order by d.createdAt desc")
-    List<Deposit> adminList(Deposit.Status status, Limit limit);
+    List<Deposit> findAllByOrderByCreatedAtDesc(Limit limit);
+
+    List<Deposit> findByStatusOrderByCreatedAtDesc(Deposit.Status status, Limit limit);
 }
